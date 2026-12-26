@@ -1,0 +1,574 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+using Swordigo.Core;
+using Swordigo.Player;
+using Swordigo.World;
+
+namespace Swordigo.UI
+{
+    public class SwordigoHUD : MonoBehaviour
+    {
+        public static SwordigoHUD Instance { get; private set; }
+
+        private Canvas canvas;
+        private Font uiFont;
+
+        // Top HUD elements
+        private Transform heartsContainer;
+        private readonly List<Image> heartImages = new List<Image>();
+        private Text shardCountText;
+        private Image energyFill;
+        private Text spellLabel;
+        private Image spellSlotBg;
+
+        // Target Enemy Bar ("Level 2 Bush Beetle   37%")
+        private GameObject enemyBarRoot;
+        private Image enemyBarFill;
+        private Text enemyBarText;
+
+        // Toast Banner
+        private Text toastText;
+        private float toastTimer = 0f;
+
+        // Modals
+        private GameObject levelUpModal;
+        private GameObject mapModal;
+        private GameObject gearModal;
+        private GameObject shopModal;
+        private Transform mapNodesRoot;
+        private Text mapStatsText;
+        private Transform gearContentRoot;
+        private Transform shopContentRoot;
+
+        // Dimension Rift red vignette
+        private Image riftVignette;
+
+        private void Awake()
+        {
+            Instance = this;
+            uiFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (uiFont == null) uiFont = Font.CreateDynamicFontFromOSFont("Arial", 20);
+            EnsureEventSystem();
+            BuildCanvas();
+        }
+
+        private void Start()
+        {
+            var gs = GameState.Instance;
+            if (gs != null)
+            {
+                gs.OnStatsChanged += RefreshHUD;
+                gs.OnGearChanged += RefreshHUD;
+                gs.OnSpellChanged += RefreshHUD;
+                gs.OnTargetChanged += RefreshTargetBar;
+                gs.OnToastMessage += ShowToast;
+                gs.OnLevelUpAvailable += OpenLevelUpModal;
+                gs.OnDimensionRiftToggled += OnRiftToggled;
+            }
+            NPCInteractable.OnShopRequested += OpenShopModal;
+            RefreshHUD();
+            RefreshTargetBar();
+        }
+
+        private void OnDestroy()
+        {
+            var gs = GameState.Instance;
+            if (gs != null)
+            {
+                gs.OnStatsChanged -= RefreshHUD;
+                gs.OnGearChanged -= RefreshHUD;
+                gs.OnSpellChanged -= RefreshHUD;
+                gs.OnTargetChanged -= RefreshTargetBar;
+                gs.OnToastMessage -= ShowToast;
+                gs.OnLevelUpAvailable -= OpenLevelUpModal;
+                gs.OnDimensionRiftToggled -= OnRiftToggled;
+            }
+            NPCInteractable.OnShopRequested -= OpenShopModal;
+        }
+
+        private void Update()
+        {
+            if (toastTimer > 0f)
+            {
+                toastTimer -= Time.unscaledDeltaTime;
+                if (toastTimer <= 0f && toastText != null) toastText.gameObject.SetActive(false);
+            }
+
+            var kb = Keyboard.current;
+            if (kb != null)
+            {
+                if (kb.mKey.wasPressedThisFrame) ToggleMapModal();
+                if (kb.iKey.wasPressedThisFrame) ToggleGearModal();
+                if (kb.escapeKey.wasPressedThisFrame) CloseAllModals();
+            }
+        }
+
+        private void EnsureEventSystem()
+        {
+            if (FindAnyObjectByType<EventSystem>() != null) return;
+            var es = new GameObject("EventSystem");
+            es.AddComponent<EventSystem>();
+            es.AddComponent<InputSystemUIInputModule>();
+        }
+
+        private void BuildCanvas()
+        {
+            var go = new GameObject("SwordigoHUD_Canvas");
+            go.transform.SetParent(transform, false);
+            canvas = go.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 100;
+
+            var scaler = go.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280, 720);
+            scaler.matchWidthOrHeight = 0.5f;
+            go.AddComponent<GraphicRaycaster>();
+
+            // Red Dimension Rift overlay vignette
+            riftVignette = MakeImage("RiftVignette", canvas.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.85f, 0.05f, 0.08f, 0.16f));
+            riftVignette.raycastTarget = false;
+            riftVignette.gameObject.SetActive(false);
+
+            BuildTopLeft();
+            BuildTopCenter();
+            BuildTopRight();
+            BuildTouchControls();
+            BuildToast();
+            BuildModals();
+        }
+
+        private void BuildTopLeft()
+        {
+            // Map button
+            var mapBtn = MakeButton("MapBtn", canvas.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(46, -42), new Vector2(62, 56), new Color(0.92f, 0.80f, 0.45f, 0.92f), "MAP", 15, new Color(0.22f, 0.12f, 0.04f));
+            mapBtn.onClick.AddListener(ToggleMapModal);
+
+            // Gear / Trinket button
+            var gearBtn = MakeButton("GearBtn", canvas.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(118, -42), new Vector2(68, 56), new Color(0.32f, 0.48f, 0.72f, 0.92f), "GEAR", 15, Color.white);
+            gearBtn.onClick.AddListener(ToggleGearModal);
+
+            // Blue Soul Shard Icon + "x 27"
+            var shardIcon = MakeImage("ShardIcon", canvas.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(42, -104), new Vector2(36, 40), Color.white);
+            shardIcon.sprite = ProceduralTextures.GetShardSprite();
+
+            shardCountText = MakeText("ShardCount", canvas.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(115, -104), new Vector2(120, 40), "x 27", 28, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold);
+        }
+
+        private void BuildTopCenter()
+        {
+            // Red Hearts Row
+            var heartsGo = new GameObject("HeartsRow");
+            heartsGo.transform.SetParent(canvas.transform, false);
+            var rt = heartsGo.AddComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
+            rt.anchoredPosition = new Vector2(0f, -38f);
+            rt.sizeDelta = new Vector2(420f, 48f);
+            var hlg = heartsGo.AddComponent<HorizontalLayoutGroup>();
+            hlg.childAlignment = TextAnchor.MiddleCenter;
+            hlg.spacing = 6f;
+            hlg.childForceExpandWidth = false;
+            hlg.childForceExpandHeight = false;
+            heartsContainer = heartsGo.transform;
+
+            // Iconic Enemy HP Bar ("Level 2 Bush Beetle   37%")
+            enemyBarRoot = new GameObject("EnemyBar");
+            enemyBarRoot.transform.SetParent(canvas.transform, false);
+            var eRt = enemyBarRoot.AddComponent<RectTransform>();
+            eRt.anchorMin = eRt.anchorMax = new Vector2(0.5f, 1f);
+            eRt.anchoredPosition = new Vector2(0f, -92f);
+            eRt.sizeDelta = new Vector2(420f, 36f);
+
+            MakeImage("Border", enemyBarRoot.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.86f, 0.66f, 0.25f));
+            MakeImage("Bg", enemyBarRoot.transform, Vector2.zero, Vector2.one, new Vector2(3, 3), new Vector2(-3, -3), new Color(0.18f, 0.14f, 0.12f, 0.94f));
+            enemyBarFill = MakeImage("Fill", enemyBarRoot.transform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(4, 4), new Vector2(-4, -4), new Color(0.75f, 0.14f, 0.12f));
+            enemyBarFill.type = Image.Type.Filled;
+            enemyBarFill.fillMethod = Image.FillMethod.Horizontal;
+            enemyBarFill.fillAmount = 0.5f;
+
+            enemyBarText = MakeText("Label", enemyBarRoot.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, "Level 2 Bush Beetle  37%", 20, new Color(1f, 0.92f, 0.65f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            enemyBarRoot.SetActive(false);
+        }
+
+        private void BuildTopRight()
+        {
+            // Blue Energy Bar
+            var eRoot = new GameObject("EnergyBar");
+            eRoot.transform.SetParent(canvas.transform, false);
+            var rt = eRoot.AddComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(1f, 1f);
+            rt.anchoredPosition = new Vector2(-108f, -26f);
+            rt.sizeDelta = new Vector2(180f, 20f);
+
+            MakeImage("Border", eRoot.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.95f, 0.95f, 1f, 0.85f));
+            MakeImage("Bg", eRoot.transform, Vector2.zero, Vector2.one, new Vector2(2, 2), new Vector2(-2, -2), new Color(0.06f, 0.08f, 0.16f, 0.9f));
+            energyFill = MakeImage("Fill", eRoot.transform, Vector2.zero, Vector2.one, new Vector2(3, 3), new Vector2(-3, -3), new Color(0.18f, 0.45f, 0.98f));
+            energyFill.type = Image.Type.Filled;
+            energyFill.fillMethod = Image.FillMethod.Horizontal;
+
+            // Golden Ornate Spell Slot (click to cycle spells!)
+            var spellBtn = MakeButton("SpellSlot", canvas.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-62, -82), new Vector2(90, 74), new Color(0.58f, 0.36f, 0.10f, 0.95f), "", 14, Color.white);
+            spellSlotBg = spellBtn.GetComponent<Image>();
+            spellBtn.onClick.AddListener(() => GameState.Instance?.CycleSpell());
+
+            spellLabel = MakeText("SpellName", spellBtn.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, "Magic\nBolt", 16, new Color(1f, 0.92f, 0.55f), TextAnchor.MiddleCenter, FontStyle.Bold);
+        }
+
+        private void BuildTouchControls()
+        {
+            // Bottom-left translucent Left / Right buttons matching screenshots!
+            var leftBtn = MakeImage("BtnLeft", canvas.transform, Vector2.zero, Vector2.zero, new Vector2(88, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.22f));
+            MakeText("Arrow", leftBtn.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, "◀", 42, new Color(1f, 1f, 1f, 0.72f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            AddHoldTrigger(leftBtn.gameObject, () => { if (PlayerController.Instance != null) PlayerController.Instance.VirtualMoveX = -1f; }, () => { if (PlayerController.Instance != null) PlayerController.Instance.VirtualMoveX = 0f; });
+
+            var rightBtn = MakeImage("BtnRight", canvas.transform, Vector2.zero, Vector2.zero, new Vector2(236, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.22f));
+            MakeText("Arrow", rightBtn.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, "▶", 42, new Color(1f, 1f, 1f, 0.72f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            AddHoldTrigger(rightBtn.gameObject, () => { if (PlayerController.Instance != null) PlayerController.Instance.VirtualMoveX = 1f; }, () => { if (PlayerController.Instance != null) PlayerController.Instance.VirtualMoveX = 0f; });
+
+            // Bottom-right Sword, Jump, and Spell buttons
+            var atkBtn = MakeButton("BtnAttack", canvas.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-245, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.24f), "SLASH", 20, new Color(1f, 1f, 1f, 0.9f));
+            atkBtn.onClick.AddListener(() => PlayerController.Instance?.TriggerAttack());
+
+            var jmpBtn = MakeButton("BtnJump", canvas.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-95, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.24f), "JUMP", 20, new Color(1f, 1f, 1f, 0.9f));
+            jmpBtn.onClick.AddListener(() => PlayerController.Instance?.TriggerJump());
+
+            var splBtn = MakeButton("BtnSpell", canvas.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-95, 166), new Vector2(124, 72), new Color(0.28f, 0.58f, 1f, 0.35f), "SPELL", 18, new Color(0.9f, 0.98f, 1f));
+            splBtn.onClick.AddListener(() => PlayerController.Instance?.TriggerSpell());
+
+            // Small bottom-center controls hint
+            MakeText("Hint", canvas.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 18), new Vector2(620, 26), "A/D Move • Double-tap Sprint • Space Jump x2 • J Slash • K Spell • Q/1-4 Switch • E Interact • H Potion", 13, new Color(1f, 1f, 1f, 0.72f), TextAnchor.MiddleCenter, FontStyle.Normal);
+        }
+
+        private void BuildToast()
+        {
+            toastText = MakeText("Toast", canvas.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -138f), new Vector2(720f, 38f), "", 20, new Color(1f, 0.96f, 0.72f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            toastText.gameObject.SetActive(false);
+        }
+
+        private void BuildModals()
+        {
+            // Level Up Choice Modal
+            levelUpModal = MakePanel("LevelUpModal", new Vector2(480, 310), new Color(0.10f, 0.08f, 0.14f, 0.96f));
+            MakeText("Title", levelUpModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -34), new Vector2(420, 44), "LEVEL UP! Choose 1 Upgrade", 24, new Color(1f, 0.85f, 0.25f), TextAnchor.MiddleCenter, FontStyle.Bold);
+
+            var hBtn = MakeButton("HealthUp", levelUpModal.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 42), new Vector2(360, 52), new Color(0.75f, 0.16f, 0.16f), "+1 Heart (Max Health)", 20, Color.white);
+            hBtn.onClick.AddListener(() => { GameState.Instance?.ApplyLevelUpChoice("health"); CloseAllModals(); });
+
+            var aBtn = MakeButton("AttackUp", levelUpModal.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -24), new Vector2(360, 52), new Color(0.82f, 0.48f, 0.12f), "+4 Attack Power (Sword)", 20, Color.white);
+            aBtn.onClick.AddListener(() => { GameState.Instance?.ApplyLevelUpChoice("attack"); CloseAllModals(); });
+
+            var mBtn = MakeButton("MagicUp", levelUpModal.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -90), new Vector2(360, 52), new Color(0.18f, 0.42f, 0.86f), "+25% Spell Power & Energy", 20, Color.white);
+            mBtn.onClick.AddListener(() => { GameState.Instance?.ApplyLevelUpChoice("magic"); CloseAllModals(); });
+            levelUpModal.SetActive(false);
+
+            // World Map Modal
+            mapModal = MakePanel("MapModal", new Vector2(680, 440), new Color(0.14f, 0.11f, 0.08f, 0.96f));
+            MakeText("Title", mapModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -32), new Vector2(560, 40), "WORLD MAP — Fast Travel", 24, new Color(1f, 0.88f, 0.45f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            mapStatsText = MakeText("Stats", mapModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -68), new Vector2(600, 28), "", 16, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal);
+            mapNodesRoot = new GameObject("MapNodes").transform;
+            mapNodesRoot.SetParent(mapModal.transform, false);
+            var nRt = mapNodesRoot.gameObject.AddComponent<RectTransform>();
+            nRt.anchorMin = Vector2.zero; nRt.anchorMax = Vector2.one;
+            nRt.offsetMin = new Vector2(24, 62); nRt.offsetMax = new Vector2(-24, -90);
+            var closeMap = MakeButton("Close", mapModal.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 32), new Vector2(140, 40), new Color(0.55f, 0.22f, 0.18f), "CLOSE", 16, Color.white);
+            closeMap.onClick.AddListener(CloseAllModals);
+            mapModal.SetActive(false);
+
+            // Gear & 3x3 Trinkets Modal
+            gearModal = MakePanel("GearModal", new Vector2(660, 460), new Color(0.08f, 0.10f, 0.16f, 0.96f));
+            MakeText("Title", gearModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -30), new Vector2(560, 40), "EQUIPMENT & 3×3 TRINKET SOCKETS", 22, new Color(0.65f, 0.9f, 1f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            gearContentRoot = new GameObject("GearContent").transform;
+            gearContentRoot.SetParent(gearModal.transform, false);
+            var gRt = gearContentRoot.gameObject.AddComponent<RectTransform>();
+            gRt.anchorMin = Vector2.zero; gRt.anchorMax = Vector2.one;
+            gRt.offsetMin = new Vector2(28, 60); gRt.offsetMax = new Vector2(-28, -64);
+            var closeGear = MakeButton("Close", gearModal.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(140, 40), new Color(0.55f, 0.22f, 0.18f), "CLOSE", 16, Color.white);
+            closeGear.onClick.AddListener(CloseAllModals);
+            gearModal.SetActive(false);
+
+            // Shop Modal
+            shopModal = MakePanel("ShopModal", new Vector2(620, 460), new Color(0.14f, 0.10f, 0.06f, 0.96f));
+            MakeText("Title", shopModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -30), new Vector2(540, 40), "VILLAGE SHOP", 24, new Color(1f, 0.85f, 0.35f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            shopContentRoot = new GameObject("ShopContent").transform;
+            shopContentRoot.SetParent(shopModal.transform, false);
+            var sRt = shopContentRoot.gameObject.AddComponent<RectTransform>();
+            sRt.anchorMin = Vector2.zero; sRt.anchorMax = Vector2.one;
+            sRt.offsetMin = new Vector2(28, 60); sRt.offsetMax = new Vector2(-28, -64);
+            var closeShop = MakeButton("Close", shopModal.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(140, 40), new Color(0.55f, 0.22f, 0.18f), "CLOSE", 16, Color.white);
+            closeShop.onClick.AddListener(CloseAllModals);
+            shopModal.SetActive(false);
+        }
+
+        private void RefreshHUD()
+        {
+            var gs = GameState.Instance;
+            if (gs == null) return;
+
+            // Rebuild Hearts row if MaxHP changed
+            int maxHearts = Mathf.CeilToInt(gs.MaxHP / 2f);
+            while (heartImages.Count < maxHearts)
+            {
+                var h = MakeImage("Heart" + heartImages.Count, heartsContainer, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(40, 40), Color.white);
+                h.sprite = ProceduralTextures.GetHeartSprite();
+                heartImages.Add(h);
+            }
+            for (int i = 0; i < heartImages.Count; i++)
+            {
+                heartImages[i].gameObject.SetActive(i < maxHearts);
+                int hpForHeart = gs.CurrentHP - i * 2;
+                if (hpForHeart >= 2) heartImages[i].color = Color.white;
+                else if (hpForHeart == 1) heartImages[i].color = new Color(1f, 0.55f, 0.55f, 0.72f);
+                else heartImages[i].color = new Color(0.35f, 0.35f, 0.45f, 0.48f);
+            }
+
+            if (shardCountText != null) shardCountText.text = $"x {gs.SoulShards}";
+            if (energyFill != null) energyFill.fillAmount = gs.CurrentEnergy / Mathf.Max(1f, gs.MaxEnergy);
+
+            var sp = SwordigoDatabase.GetSpell(gs.EquippedSpell);
+            if (spellLabel != null) spellLabel.text = sp.Name.Replace(" ", "\n");
+            if (spellSlotBg != null) spellSlotBg.color = Color.Lerp(new Color(0.36f, 0.22f, 0.06f, 0.95f), sp.Color, 0.42f);
+        }
+
+        private void RefreshTargetBar()
+        {
+            var gs = GameState.Instance;
+            if (gs == null || string.IsNullOrEmpty(gs.TargetedEnemyName))
+            {
+                if (enemyBarRoot != null) enemyBarRoot.SetActive(false);
+                return;
+            }
+            enemyBarRoot.SetActive(true);
+            int pct = Mathf.RoundToInt(gs.TargetedEnemyRatio * 100f);
+            enemyBarFill.fillAmount = gs.TargetedEnemyRatio;
+            enemyBarText.text = $"Level {gs.TargetedEnemyLevel} {gs.TargetedEnemyName}   {pct}%";
+        }
+
+        private void ShowToast(string msg)
+        {
+            if (toastText == null) return;
+            toastText.text = msg;
+            toastText.gameObject.SetActive(true);
+            toastTimer = 3.2f;
+        }
+
+        private void OnRiftToggled(bool active)
+        {
+            if (riftVignette != null) riftVignette.gameObject.SetActive(active);
+        }
+
+        private void OpenLevelUpModal()
+        {
+            CloseAllModals();
+            levelUpModal.SetActive(true);
+            SetPaused(true);
+        }
+
+        public void ToggleMapModal()
+        {
+            if (mapModal.activeSelf) { CloseAllModals(); return; }
+            CloseAllModals();
+            PopulateMap();
+            mapModal.SetActive(true);
+            SetPaused(true);
+        }
+
+        private void PopulateMap()
+        {
+            foreach (Transform c in mapNodesRoot) Destroy(c.gameObject);
+            var gs = GameState.Instance;
+            mapStatsText.text = $"Lv {gs.Level} • Shards: {gs.MagebladeShards}/4 • Completion: {gs.GetCompletionPercent():0}% • Click a zone to Fast Travel";
+
+            foreach (var z in SwordigoDatabase.Zones)
+            {
+                bool current = gs.CurrentZone == z.Id;
+                var btn = MakeButton("Zone_" + z.Id, mapNodesRoot, z.MapPosition, z.MapPosition, Vector2.zero, new Vector2(180, 62), current ? new Color(0.95f, 0.78f, 0.22f) : z.ThemeColor, current ? $"[HERE]\n{z.DisplayName}" : z.DisplayName, 14, Color.white);
+                ZoneId targetId = z.Id;
+                btn.onClick.AddListener(() =>
+                {
+                    CloseAllModals();
+                    WorldBuilder.Instance?.LoadZone(targetId, new Vector3(-11f, 1.2f, 0f));
+                });
+            }
+        }
+
+        public void ToggleGearModal()
+        {
+            if (gearModal.activeSelf) { CloseAllModals(); return; }
+            CloseAllModals();
+            PopulateGear();
+            gearModal.SetActive(true);
+            SetPaused(true);
+        }
+
+        private void PopulateGear()
+        {
+            foreach (Transform c in gearContentRoot) Destroy(c.gameObject);
+            var gs = GameState.Instance;
+            var sw = SwordigoDatabase.GetSword(gs.SwordTier);
+            var ar = SwordigoDatabase.GetArmor(gs.ArmorTier);
+
+            MakeText("Summary", gearContentRoot, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -18), new Vector2(580, 56),
+                $"Sword: {sw.Name} (DMG {gs.GetSwordDamage()})   •   Armor: {ar.Name}\nPotions: {gs.HealthPotions} ([H] to drink)   •   Mageblade Shards: {gs.MagebladeShards}", 16, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+
+            // 3x3 Trinket Sockets
+            MakeText("SocketsTitle", gearContentRoot, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -82), new Vector2(540, 26),
+                $"Socketed — Sword: {gs.SwordTrinket} | Armor: {gs.ArmorTrinket} | Magic: {gs.MagicTrinket}", 15, new Color(1f, 0.88f, 0.45f), TextAnchor.MiddleCenter, FontStyle.Normal);
+
+            TrinketSlot[] slots = { TrinketSlot.Sword, TrinketSlot.Armor, TrinketSlot.Magic };
+            TrinketType[] types = { TrinketType.Fire, TrinketType.Ice, TrinketType.Shadow };
+
+            for (int r = 0; r < 3; r++)
+            {
+                for (int c = 0; c < 3; c++)
+                {
+                    TrinketSlot slot = slots[r];
+                    TrinketType ttype = types[c];
+                    bool owned = gs.OwnedTrinkets.Contains(ttype);
+                    Color btnCol = owned ? SwordigoDatabase.GetTrinket(ttype).Color * 0.72f : new Color(0.22f, 0.22f, 0.26f);
+                    string label = owned ? $"{ttype} → {slot}" : $"{ttype} (Locked)";
+                    var btn = MakeButton($"Sock_{r}_{c}", gearContentRoot, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                        new Vector2((c - 1) * 186f, -138f - r * 58f), new Vector2(174, 46), btnCol, label, 14, Color.white);
+                    btn.onClick.AddListener(() =>
+                    {
+                        gs.SocketTrinket(slot, ttype);
+                        PopulateGear();
+                    });
+                }
+            }
+        }
+
+        public void OpenShopModal()
+        {
+            CloseAllModals();
+            PopulateShop();
+            shopModal.SetActive(true);
+            SetPaused(true);
+        }
+
+        private void PopulateShop()
+        {
+            foreach (Transform c in shopContentRoot) Destroy(c.gameObject);
+            var gs = GameState.Instance;
+            MakeText("Gold", shopContentRoot, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -14), new Vector2(520, 30), $"Your Soul Shards: {gs.SoulShards}", 18, new Color(0.45f, 0.9f, 1f), TextAnchor.MiddleCenter, FontStyle.Bold);
+
+            AddShopRow(0, "Iron Sword (Tier 2)", 50, gs.SwordTier >= 2, () => { if (gs.SpendShards(50)) gs.EquipSwordIfBetter(2); PopulateShop(); });
+            AddShopRow(1, "Broad Sword (Tier 4)", 200, gs.SwordTier >= 4, () => { if (gs.SpendShards(200)) gs.EquipSwordIfBetter(4); PopulateShop(); });
+            AddShopRow(2, "Plate Armor (50% DMG)", 300, gs.ArmorTier >= 2, () => { if (gs.SpendShards(300)) gs.EquipArmor(2); PopulateShop(); });
+            AddShopRow(3, "Trinket of Fire (+40%)", 150, gs.OwnedTrinkets.Contains(TrinketType.Fire), () => { if (gs.SpendShards(150)) gs.AcquireTrinket(TrinketType.Fire); PopulateShop(); });
+            AddShopRow(4, "Health Potion", 25, false, () => { if (gs.SpendShards(25)) { gs.HealthPotions++; gs.Toast("Bought Health Potion!"); } PopulateShop(); });
+        }
+
+        private void AddShopRow(int index, string name, int cost, bool owned, UnityEngine.Events.UnityAction onBuy)
+        {
+            var btn = MakeButton("ShopItem_" + index, shopContentRoot, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(0f, -66f - index * 54f), new Vector2(490, 44), owned ? new Color(0.28f, 0.30f, 0.32f) : new Color(0.24f, 0.52f, 0.24f),
+                owned ? $"{name} — OWNED" : $"{name}  —  {cost} Shards", 16, Color.white);
+            if (!owned) btn.onClick.AddListener(onBuy);
+        }
+
+        public void CloseAllModals()
+        {
+            if (levelUpModal != null) levelUpModal.SetActive(false);
+            if (mapModal != null) mapModal.SetActive(false);
+            if (gearModal != null) gearModal.SetActive(false);
+            if (shopModal != null) shopModal.SetActive(false);
+            SetPaused(false);
+        }
+
+        private void SetPaused(bool p)
+        {
+            if (PlayerController.Instance != null) PlayerController.Instance.IsPausedByUI = p;
+        }
+
+        // UI Builder Helpers
+        private GameObject MakePanel(string name, Vector2 size, Color color)
+        {
+            var img = MakeImage(name, canvas.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, size, color);
+            return img.gameObject;
+        }
+
+        private Image MakeImage(string name, Transform parent, Vector2 aMin, Vector2 aMax, Vector2 posOrMin, Vector2 sizeOrMax, Color color)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var rt = go.AddComponent<RectTransform>();
+            rt.anchorMin = aMin;
+            rt.anchorMax = aMax;
+            if (aMin == aMax)
+            {
+                rt.anchoredPosition = posOrMin;
+                rt.sizeDelta = sizeOrMax;
+            }
+            else
+            {
+                rt.offsetMin = posOrMin;
+                rt.offsetMax = sizeOrMax;
+            }
+            var img = go.AddComponent<Image>();
+            img.color = color;
+            return img;
+        }
+
+        private Text MakeText(string name, Transform parent, Vector2 aMin, Vector2 aMax, Vector2 posOrMin, Vector2 sizeOrMax, string txt, int fontSize, Color color, TextAnchor align, FontStyle style)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var rt = go.AddComponent<RectTransform>();
+            rt.anchorMin = aMin;
+            rt.anchorMax = aMax;
+            if (aMin == aMax)
+            {
+                rt.anchoredPosition = posOrMin;
+                rt.sizeDelta = sizeOrMax;
+            }
+            else
+            {
+                rt.offsetMin = posOrMin;
+                rt.offsetMax = sizeOrMax;
+            }
+            var t = go.AddComponent<Text>();
+            t.font = uiFont;
+            t.text = txt;
+            t.fontSize = fontSize;
+            t.color = color;
+            t.alignment = align;
+            t.fontStyle = style;
+            t.raycastTarget = false;
+            var outline = go.AddComponent<Outline>();
+            outline.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            outline.effectDistance = new Vector2(1.5f, -1.5f);
+            return t;
+        }
+
+        private Button MakeButton(string name, Transform parent, Vector2 aMin, Vector2 aMax, Vector2 pos, Vector2 size, Color bgColor, string label, int fontSize, Color textColor)
+        {
+            var img = MakeImage(name, parent, aMin, aMax, pos, size, bgColor);
+            var btn = img.gameObject.AddComponent<Button>();
+            if (!string.IsNullOrEmpty(label))
+            {
+                MakeText("Label", img.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, label, fontSize, textColor, TextAnchor.MiddleCenter, FontStyle.Bold);
+            }
+            return btn;
+        }
+
+        private void AddHoldTrigger(GameObject go, UnityEngine.Events.UnityAction onDown, UnityEngine.Events.UnityAction onUp)
+        {
+            var trigger = go.AddComponent<EventTrigger>();
+            var downEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerDown };
+            downEntry.callback.AddListener(_ => onDown());
+            trigger.triggers.Add(downEntry);
+
+            var upEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerUp };
+            upEntry.callback.AddListener(_ => onUp());
+            trigger.triggers.Add(upEntry);
+
+            var exitEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+            exitEntry.callback.AddListener(_ => onUp());
+            trigger.triggers.Add(exitEntry);
+        }
+    }
+}
