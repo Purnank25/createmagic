@@ -41,6 +41,8 @@ namespace Swordigo.UI
         private GameObject shopModal;
         private Transform mapNodesRoot;
         private Text mapStatsText;
+        private Text mapSelectedText;
+        private string selectedMapNodeId;
         private Transform gearContentRoot;
         private Transform shopContentRoot;
 
@@ -265,27 +267,47 @@ namespace Swordigo.UI
             mBtn.onClick.AddListener(() => { GameState.Instance?.ApplyLevelUpChoice("magic"); CloseAllModals(); });
             levelUpModal.SetActive(false);
 
-            // World Map Modal
-            mapModal = MakePanel("MapModal", new Vector2(680, 440), new Color(0.14f, 0.11f, 0.08f, 0.96f));
-            MakeText("Title", mapModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -32), new Vector2(560, 40), "WORLD MAP — Fast Travel", 24, new Color(1f, 0.88f, 0.45f), TextAnchor.MiddleCenter, FontStyle.Bold);
-            mapStatsText = MakeText("Stats", mapModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -68), new Vector2(600, 28), "", 16, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal);
-            mapNodesRoot = new GameObject("MapNodes").transform;
-            mapNodesRoot.SetParent(mapModal.transform, false);
-            var nRt = mapNodesRoot.gameObject.AddComponent<RectTransform>();
+            // Full 52-Node Interactive Hexagon World Map Modal
+            mapModal = MakePanel("MapModal", new Vector2(1180, 560), new Color(0.11f, 0.09f, 0.07f, 0.97f));
+            MakeText("Title", mapModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -28), new Vector2(900, 38), "KINGDOM OF FLORENNUM — HEXAGON WORLD MAP (52 NODES)", 22, new Color(1f, 0.88f, 0.45f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            mapStatsText = MakeText("Stats", mapModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -60), new Vector2(1100, 26), "", 15, new Color(0.9f, 0.92f, 0.96f), TextAnchor.MiddleCenter, FontStyle.Normal);
+
+            var nGo = new GameObject("MapNodes", typeof(RectTransform));
+            nGo.transform.SetParent(mapModal.transform, false);
+            var nRt = nGo.GetComponent<RectTransform>();
             nRt.anchorMin = Vector2.zero; nRt.anchorMax = Vector2.one;
-            nRt.offsetMin = new Vector2(24, 62); nRt.offsetMax = new Vector2(-24, -90);
-            var closeMap = MakeButton("Close", mapModal.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 32), new Vector2(140, 40), new Color(0.55f, 0.22f, 0.18f), "CLOSE", 16, Color.white);
+            nRt.offsetMin = new Vector2(28, 128); nRt.offsetMax = new Vector2(-28, -82);
+            mapNodesRoot = nRt;
+
+            mapSelectedText = MakeText("SelectedInfo", mapModal.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-110, 80), new Vector2(880, 62), "Click any hexagon to inspect landmarks & connections, or warp there.", 15, new Color(1f, 0.95f, 0.78f), TextAnchor.MiddleLeft, FontStyle.Normal);
+
+            var travelBtn = MakeButton("WarpBtn", mapModal.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-215, 76), new Vector2(160, 44), new Color(0.18f, 0.58f, 0.28f), "WARP / TRAVEL", 15, Color.white);
+            travelBtn.onClick.AddListener(() =>
+            {
+                if (!string.IsNullOrEmpty(selectedMapNodeId))
+                {
+                    string target = selectedMapNodeId;
+                    CloseAllModals();
+                    WorldBuilder.Instance?.LoadNode(target, new Vector3(-8f, 1.2f, 0f), 0);
+                }
+            });
+
+            var closeMap = MakeButton("Close", mapModal.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-80, 76), new Vector2(96, 44), new Color(0.55f, 0.22f, 0.18f), "CLOSE", 15, Color.white);
             closeMap.onClick.AddListener(CloseAllModals);
+
+            MakeText("Legend", mapModal.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(1100, 26),
+                "Legend:  H = Hub/Shop   •   P = Portal   •   B = Boss   •   ? = Active Quest   •   ★/☆ = Chests Collected/Uncollected   •   Gold Border = You Are Here", 13, new Color(0.8f, 0.78f, 0.72f), TextAnchor.MiddleCenter, FontStyle.Normal);
             mapModal.SetActive(false);
 
             // Gear & 3x3 Trinkets Modal
             gearModal = MakePanel("GearModal", new Vector2(660, 460), new Color(0.08f, 0.10f, 0.16f, 0.96f));
             MakeText("Title", gearModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -30), new Vector2(560, 40), "EQUIPMENT & 3×3 TRINKET SOCKETS", 22, new Color(0.65f, 0.9f, 1f), TextAnchor.MiddleCenter, FontStyle.Bold);
-            gearContentRoot = new GameObject("GearContent").transform;
-            gearContentRoot.SetParent(gearModal.transform, false);
-            var gRt = gearContentRoot.gameObject.AddComponent<RectTransform>();
+            var gGo = new GameObject("GearContent", typeof(RectTransform));
+            gGo.transform.SetParent(gearModal.transform, false);
+            var gRt = gGo.GetComponent<RectTransform>();
             gRt.anchorMin = Vector2.zero; gRt.anchorMax = Vector2.one;
             gRt.offsetMin = new Vector2(28, 60); gRt.offsetMax = new Vector2(-28, -64);
+            gearContentRoot = gRt;
             var closeGear = MakeButton("Close", gearModal.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(140, 40), new Color(0.55f, 0.22f, 0.18f), "CLOSE", 16, Color.white);
             closeGear.onClick.AddListener(CloseAllModals);
             gearModal.SetActive(false);
@@ -293,11 +315,12 @@ namespace Swordigo.UI
             // Shop Modal
             shopModal = MakePanel("ShopModal", new Vector2(620, 460), new Color(0.14f, 0.10f, 0.06f, 0.96f));
             MakeText("Title", shopModal.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -30), new Vector2(540, 40), "VILLAGE SHOP", 24, new Color(1f, 0.85f, 0.35f), TextAnchor.MiddleCenter, FontStyle.Bold);
-            shopContentRoot = new GameObject("ShopContent").transform;
-            shopContentRoot.SetParent(shopModal.transform, false);
-            var sRt = shopContentRoot.gameObject.AddComponent<RectTransform>();
+            var sGo = new GameObject("ShopContent", typeof(RectTransform));
+            sGo.transform.SetParent(shopModal.transform, false);
+            var sRt = sGo.GetComponent<RectTransform>();
             sRt.anchorMin = Vector2.zero; sRt.anchorMax = Vector2.one;
             sRt.offsetMin = new Vector2(28, 60); sRt.offsetMax = new Vector2(-28, -64);
+            shopContentRoot = sRt;
             var closeShop = MakeButton("Close", shopModal.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(140, 40), new Color(0.55f, 0.22f, 0.18f), "CLOSE", 16, Color.white);
             closeShop.onClick.AddListener(CloseAllModals);
             shopModal.SetActive(false);
@@ -380,18 +403,112 @@ namespace Swordigo.UI
         {
             foreach (Transform c in mapNodesRoot) Destroy(c.gameObject);
             var gs = GameState.Instance;
-            mapStatsText.text = $"Lv {gs.Level} • Shards: {gs.MagebladeShards}/4 • Completion: {gs.GetCompletionPercent():0}% • Click a zone to Fast Travel";
+            var all = WorldGraphDatabase.AllNodes;
+            mapStatsText.text = $"Lv {gs.Level}  •  Discovered: {gs.DiscoveredNodeIds.Count}/{all.Count}  •  Mageblade Shards: {gs.MagebladeShards}/4  •  Completion: {gs.GetCompletionPercent():0}%";
 
-            foreach (var z in SwordigoDatabase.Zones)
+            if (string.IsNullOrEmpty(selectedMapNodeId)) selectedMapNodeId = gs.CurrentNodeId;
+
+            float minX = -1f, maxX = 22f;
+            float minY = -1f, maxY = 2f;
+
+            Vector2 ToNorm(Vector2Int c) => new Vector2(
+                Mathf.Lerp(0.03f, 0.97f, (c.x - minX) / (maxX - minX)),
+                Mathf.Lerp(0.14f, 0.86f, (c.y - minY) / (maxY - minY))
+            );
+
+            // Draw connection lines first (behind hexagons)
+            float rootW = 1124f;
+            float rootH = 350f;
+            foreach (var n in all)
             {
-                bool current = gs.CurrentZone == z.Id;
-                var btn = MakeButton("Zone_" + z.Id, mapNodesRoot, z.MapPosition, z.MapPosition, Vector2.zero, new Vector2(180, 62), current ? new Color(0.95f, 0.78f, 0.22f) : z.ThemeColor, current ? $"[HERE]\n{z.DisplayName}" : z.DisplayName, 14, Color.white);
-                ZoneId targetId = z.Id;
+                DrawLinkLine(n, n.EastId, ToNorm, rootW, rootH);
+                DrawLinkLine(n, n.NorthId, ToNorm, rootW, rootH);
+            }
+
+            // Draw hexagon nodes
+            var hexSp = ProceduralTextures.GetHexSprite();
+            foreach (var n in all)
+            {
+                Vector2 norm = ToNorm(n.Coord);
+                bool current = gs.CurrentNodeId == n.Id;
+                bool discovered = gs.DiscoveredNodeIds.Contains(n.Id);
+                bool questHere = gs.ActiveQuestNodeId == n.Id;
+
+                Color nodeCol = GetRegionColor(n.Region);
+                if (!discovered && !current) nodeCol = Color.Lerp(nodeCol, new Color(0.22f, 0.22f, 0.26f), 0.55f);
+                if (current) nodeCol = new Color(1f, 0.85f, 0.22f);
+
+                string tag = "";
+                if (questHere) tag += "? ";
+                if (n.IsHub) tag += "H";
+                else if (n.IsFinalBoss) tag += "FB";
+                else if (n.IsBoss) tag += "B";
+                else if (n.HasPortal) tag += "P";
+                else tag += n.Coord.x.ToString();
+
+                int colChests = gs.GetCollectedChestsForNode(n.Id);
+                string stars = "";
+                for (int s = 0; s < n.TotalChests; s++) stars += (s < colChests ? "★" : "☆");
+
+                string display = string.IsNullOrEmpty(stars) ? tag : $"{tag}\n{stars}";
+
+                var img = MakeImage("Hex_" + n.Id, mapNodesRoot, norm, norm, Vector2.zero, new Vector2(44f, 44f), nodeCol);
+                img.sprite = hexSp;
+                var btn = img.gameObject.AddComponent<Button>();
+                MakeText("Lbl", img.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, display, 11, current ? Color.black : Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+
+                string nid = n.Id;
                 btn.onClick.AddListener(() =>
                 {
-                    CloseAllModals();
-                    WorldBuilder.Instance?.LoadZone(targetId, new Vector3(-11f, 1.2f, 0f));
+                    selectedMapNodeId = nid;
+                    UpdateSelectedMapInfo(nid);
                 });
+            }
+
+            UpdateSelectedMapInfo(selectedMapNodeId);
+        }
+
+        private void DrawLinkLine(MapNode a, string neighborId, System.Func<Vector2Int, Vector2> toNorm, float rootW, float rootH)
+        {
+            if (string.IsNullOrEmpty(neighborId)) return;
+            var b = WorldGraphDatabase.GetNode(neighborId);
+            if (b == null) return;
+
+            Vector2 pA = Vector2.Scale(toNorm(a.Coord), new Vector2(rootW, rootH));
+            Vector2 pB = Vector2.Scale(toNorm(b.Coord), new Vector2(rootW, rootH));
+            Vector2 mid = (toNorm(a.Coord) + toNorm(b.Coord)) * 0.5f;
+            float dist = Vector2.Distance(pA, pB);
+            float angle = Mathf.Atan2(pB.y - pA.y, pB.x - pA.x) * Mathf.Rad2Deg;
+
+            var line = MakeImage("Link", mapNodesRoot, mid, mid, Vector2.zero, new Vector2(dist, 4f), new Color(0.9f, 0.85f, 0.7f, 0.55f));
+            line.raycastTarget = false;
+            line.rectTransform.localRotation = Quaternion.Euler(0f, 0f, angle);
+        }
+
+        private void UpdateSelectedMapInfo(string nodeId)
+        {
+            var n = WorldGraphDatabase.GetNode(nodeId);
+            if (n == null || mapSelectedText == null) return;
+            string req = string.IsNullOrEmpty(n.RequiredAbility) ? "None" : n.RequiredAbility;
+            string subs = n.SubRoomCount > 1 ? $"  •  {n.SubRoomCount} compressed sub-rooms" : "";
+            string portal = n.HasPortal ? "  •  [Portal]" : "";
+            string hub = n.IsHub ? "  •  [Hub]" : "";
+            int col = GameState.Instance != null ? GameState.Instance.GetCollectedChestsForNode(n.Id) : 0;
+            mapSelectedText.text = $"{n.Name}  ({n.Coord.x}, {n.Coord.y})  —  {n.Region}{hub}{portal}{subs}\n" +
+                                   $"Chests: {col}/{n.TotalChests}   •   Gate: {req}   •   {n.Landmark}";
+        }
+
+        private Color GetRegionColor(WorldRegion region)
+        {
+            switch (region)
+            {
+                case WorldRegion.Western: return new Color(0.24f, 0.68f, 0.24f);
+                case WorldRegion.EvernightAndEndgame: return new Color(0.62f, 0.20f, 0.34f);
+                case WorldRegion.Central: return new Color(0.55f, 0.42f, 0.28f);
+                case WorldRegion.EasternUpperIce: return new Color(0.32f, 0.64f, 0.86f);
+                case WorldRegion.EasternMiddleCave: return new Color(0.46f, 0.42f, 0.52f);
+                case WorldRegion.EasternLowerVolcanic: return new Color(0.84f, 0.32f, 0.14f);
+                default: return Color.gray;
             }
         }
 

@@ -50,6 +50,36 @@ namespace Swordigo.Core
             }
         }
 
+        public void SetBiomeMood(Swordigo.World.BiomeType biome)
+        {
+            isDungeon = biome != Swordigo.World.BiomeType.Grasslands && biome != Swordigo.World.BiomeType.Village;
+            switch (biome)
+            {
+                case Swordigo.World.BiomeType.Grasslands:
+                case Swordigo.World.BiomeType.Village:
+                    normalBg = new Color(0.05f, 0.28f, 0.90f); break;
+                case Swordigo.World.BiomeType.Keep:
+                case Swordigo.World.BiomeType.Dungeon:
+                    normalBg = new Color(0.09f, 0.06f, 0.05f); break;
+                case Swordigo.World.BiomeType.Evernight:
+                case Swordigo.World.BiomeType.Graveyard:
+                    normalBg = new Color(0.06f, 0.08f, 0.14f); break;
+                case Swordigo.World.BiomeType.City:
+                    normalBg = new Color(0.18f, 0.28f, 0.52f); break;
+                case Swordigo.World.BiomeType.Wastelands:
+                    normalBg = new Color(0.42f, 0.28f, 0.18f); break;
+                case Swordigo.World.BiomeType.Caves:
+                    normalBg = new Color(0.07f, 0.07f, 0.09f); break;
+                case Swordigo.World.BiomeType.Ice:
+                    normalBg = new Color(0.55f, 0.78f, 0.94f); break;
+                case Swordigo.World.BiomeType.Volcanic:
+                    normalBg = new Color(0.24f, 0.06f, 0.04f); break;
+                case Swordigo.World.BiomeType.Corrupted:
+                    normalBg = new Color(0.14f, 0.04f, 0.16f); break;
+            }
+            UpdateLighting();
+        }
+
         public void SetZoneMood(ZoneId zone)
         {
             isDungeon = zone != ZoneId.Cairnwood;

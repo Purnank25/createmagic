@@ -21,6 +21,10 @@ namespace Swordigo.Core
 
         private void Awake()
         {
+            // Remove any editor-only scene preview so there are zero duplicates in Play mode
+            var preview = GameObject.Find("SwordigoScenePreview");
+            if (preview != null) Destroy(preview);
+
             AudioSynthesizer.EnsureExists();
 
             if (GameState.Instance == null)
@@ -68,7 +72,7 @@ namespace Swordigo.Core
             {
                 gameObject.AddComponent<WorldBuilder>();
             }
-            WorldBuilder.Instance.LoadZone(ZoneId.Cairnwood, new Vector3(-8f, 1.2f, 0f));
+            WorldBuilder.Instance.LoadNode(WorldGraphDatabase.StartNodeId, new Vector3(-8f, 1.2f, 0f), 0);
 
             // Spawn Authentic Swordigo HUD
             if (SwordigoHUD.Instance == null)

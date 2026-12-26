@@ -6,17 +6,18 @@ using Swordigo.Player;
 namespace Swordigo.World
 {
     /// <summary>
-    /// Builds all 4 interconnected Swordigo zones procedurally with exact
-    /// visual fidelity to the reference screenshots:
-    ///   0: Cairnwood Village & Forest (lush green hills, royal blue sky, mountains, fountain, Bush Beetle)
-    ///   1: Forgotten Keep Cellar (dark brick wall, ladders, Mage, Skeleton, Cracked Barrier, Grapple Blob, Rift Bridge)
-    ///   2: Chamber of The Mageblade (Boss 1: Dual-Bladed Corruptor)
-    ///   3: Florennum / Overseer's Lair (Boss 2: The Overseer)
+    /// Procedural world & room builder for the ENTIRE 52-hexagon Swordigo world graph.
+    /// Every node builds biome-matched platforms, directional N/S/E/W exit doors with
+    /// destination labels, compressed sub-rooms, hubs, portals, exact chest star counts,
+    /// ability-gated obstacles, enemies, and all 5 major bosses.
     /// </summary>
     public class WorldBuilder : MonoBehaviour
     {
         public static WorldBuilder Instance { get; private set; }
         private Transform zoneRoot;
+
+        public MapNode CurrentNode { get; private set; }
+        public int CurrentSubRoom { get; private set; }
 
         private Material earthMat;
         private Material grassMat;
@@ -34,227 +35,355 @@ namespace Swordigo.World
             woodMat = ProceduralTextures.MakeLitMaterial(Color.white, ProceduralTextures.GetWoodTexture(), 0.1f);
         }
 
+        // Legacy ZoneId shim for older callers
         public void LoadZone(ZoneId zone, Vector3 spawnPos)
         {
+            string id = zone switch
+            {
+                ZoneId.Cairnwood => "cairnwood_village",
+                ZoneId.ForgottenKeepCellar => "keep_2",
+                ZoneId.ChamberOfMageblade => "chamber_mageblade",
+                ZoneId.FlorennumOverseerLair => "overseers_lair",
+                _ => "cairnwood_village"
+            };
+            LoadNode(id, spawnPos, 0);
+        }
+
+        public void LoadNode(string nodeId, Vector3 spawnPos, int subRoom = 0)
+        {
+            var node = WorldGraphDatabase.GetNode(nodeId) ?? WorldGraphDatabase.GetNode(WorldGraphDatabase.StartNodeId);
+            if (node == null) return;
+
+            CurrentNode = node;
+            CurrentSubRoom = Mathf.Clamp(subRoom, 0, Mathf.Max(0, node.SubRoomCount - 1));
+
             if (zoneRoot != null) Destroy(zoneRoot.gameObject);
-            zoneRoot = new GameObject("Zone_" + zone).transform;
+            zoneRoot = new GameObject($"Room_{node.Id}_sub{CurrentSubRoom}").transform;
 
             if (GameState.Instance != null)
             {
-                GameState.Instance.CurrentZone = zone;
-                GameState.Instance.DiscoveredZones.Add(zone);
+                GameState.Instance.CurrentSubRoom = CurrentSubRoom;
+                GameState.Instance.RegisterNodeVisit(node.Id);
                 GameState.Instance.SetDimensionRift(false);
             }
 
-            CameraController.Instance?.SetZoneMood(zone);
-
-            switch (zone)
-            {
-                case ZoneId.Cairnwood: BuildCairnwood(); break;
-                case ZoneId.ForgottenKeepCellar: BuildForgottenKeep(); break;
-                case ZoneId.ChamberOfMageblade: BuildChamberOfMageblade(); break;
-                case ZoneId.FlorennumOverseerLair: BuildOverseerLair(); break;
-            }
+            CameraController.Instance?.SetBiomeMood(node.Biome);
+            BuildNodeGeometry(node, CurrentSubRoom);
 
             if (PlayerController.Instance != null)
             {
                 PlayerController.Instance.TeleportTo(spawnPos);
             }
 
-            var info = SwordigoDatabase.GetZone(zone);
-            GameState.Instance?.Toast($"Entered {info.DisplayName}");
-        }
-
-        private void BuildCairnwood()
-        {
-            // Vibrant sky-backdrop mountains & clouds matching screenshot 1!
-            BuildSkyMountainsAndClouds();
-
-            // Main terrain platforms (mossy brown rock + thick bright green grass cap)
-            BuildGrassPlatform(new Vector3(-14f, -2.5f, 0f), new Vector3(14f, 5f, 4f));
-            BuildGrassPlatform(new Vector3(4f, -2.0f, 0f), new Vector3(24f, 4.6f, 4f));
-            BuildGrassPlatform(new Vector3(24f, -1.5f, 0f), new Vector3(18f, 5f, 4f));
-
-            // Iconic floating & upper ledges matching screenshot 1!
-            BuildGrassPlatform(new Vector3(-4.5f, 3.2f, 0f), new Vector3(12f, 1.4f, 3.6f));
-            BuildGrassPlatform(new Vector3(4.5f, 5.2f, 0f), new Vector3(4.2f, 1.1f, 3.0f));
-            BuildGrassPlatform(new Vector3(11.5f, 6.2f, 0f), new Vector3(9.0f, 1.1f, 3.2f));
-
-            // Decorative trees & wooden signpost
-            BuildTree(new Vector3(-9.2f, 3.9f, -1.2f));
-            BuildTree(new Vector3(-15.5f, 0f, -1.6f));
-            BuildTree(new Vector3(26.0f, 1.0f, -1.6f));
-            BuildSignpost(new Vector3(15.2f, 0.8f, 1.2f), "East → Forgotten Keep Cellar");
-
-            // Healing Fountain on the upper left ledge (exact match to screenshot 1!)
-            BuildFountain(new Vector3(-3.8f, 3.9f, 0.4f));
-
-            // Treasure Chest on top-right floating ledge!
-            BuildChest(new Vector3(11.2f, 6.75f, 0f), "cairnwood_upper", 30, 0, TrinketType.None);
-
-            // Fast-Travel Portal at Cairnwood start
-            BuildPortal(new Vector3(-12.2f, 0.1f, 1.2f), ZoneId.Cairnwood);
-
-            // Breakable pots & grass tufts
-            BuildPot(new Vector3(-6.0f, 0.55f, 0f));
-            BuildPot(new Vector3(17.5f, 0.8f, 0f));
-            BuildPot(new Vector3(18.6f, 0.8f, 0f));
-
-            // NPCs: Master Spirit (gives Shadow Trinket lore) & Shopkeeper
-            BuildNPC(new Vector3(-10.0f, 0.05f, 0.8f), "Master (Spirit)", "Deflect fireballs with your sword! Take this Trinket of Shadow.", false, true, new Color(0.55f, 0.85f, 1f));
-            BuildNPC(new Vector3(-14.8f, 0.05f, 0.8f), "Shopkeeper", "Buy Swords, Armor & Fire Trinket!", true, false, new Color(0.88f, 0.56f, 0.18f));
-
-            // Iconic Enemies: Bush Beetle (Lv 2) & Grasswalkers!
-            SpawnEnemy<GrasswalkerEnemy>(new Vector3(-2.5f, 0.35f, 0f));
-            SpawnEnemy<BushBeetleEnemy>(new Vector3(4.2f, 2.2f, 0f));
-            SpawnEnemy<GrasswalkerEnemy>(new Vector3(13.0f, 0.35f, 0f));
-            SpawnEnemy<BushBeetleEnemy>(new Vector3(21.5f, 2.6f, 0f));
-
-            // Zone Door to Forgotten Keep Cellar
-            BuildDoor(new Vector3(29.0f, 1.0f, 0.2f), ZoneId.ForgottenKeepCellar, new Vector3(-14f, 1.2f, 0f), "Forgotten Keep Cellar");
-
-            // Side Door shortcut directly to Overseer's Lair on high right? Let's put a second door past the cellar or right here for easy testing!
-            BuildDoor(new Vector3(13.8f, 6.75f, 0.2f), ZoneId.FlorennumOverseerLair, new Vector3(-11f, 1.2f, 0f), "Overseer's Lair");
-        }
-
-        private void BuildForgottenKeep()
-        {
-            // Dark brown brick dungeon background wall matching screenshot 2!
-            var bg = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            Destroy(bg.GetComponent<Collider>());
-            bg.name = "DungeonBackWall";
-            bg.transform.SetParent(zoneRoot, false);
-            bg.transform.position = new Vector3(6f, 4f, 4.2f);
-            bg.transform.localScale = new Vector3(66f, 26f, 0.5f);
-            bg.GetComponent<Renderer>().material = brickBgMat;
-
-            // Background wooden racks/ladders matching screenshot 2!
-            for (int i = -12; i <= 24; i += 9)
+            string subSuffix = node.SubRoomCount > 1 ? $"  [Room {CurrentSubRoom + 1}/{node.SubRoomCount}]" : "";
+            if (!node.IsUnmarked)
             {
-                BuildDungeonRack(new Vector3(i, 1.8f, 2.8f));
+                GameState.Instance?.Toast($"{node.Name} ({node.Coord.x}, {node.Coord.y}){subSuffix}");
+            }
+        }
+
+        private void BuildNodeGeometry(MapNode node, int subRoom)
+        {
+            // Biome color palette (kept simple & readable — visuals can be refined later!)
+            GetBiomeMaterials(node.Biome, out Material groundMat, out Material capMat, out Material bgMat, out bool hasSky);
+
+            // Background wall or distant silhouettes
+            if (hasSky)
+            {
+                BuildSkySilhouettes(node.Biome);
+            }
+            else
+            {
+                var bg = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                Destroy(bg.GetComponent<Collider>());
+                bg.name = "RoomBackWall";
+                bg.transform.SetParent(zoneRoot, false);
+                bg.transform.position = new Vector3(0f, 5f, 4.5f);
+                bg.transform.localScale = new Vector3(62f, 24f, 0.5f);
+                bg.GetComponent<Renderer>().material = bgMat;
             }
 
-            // Main dungeon floor & platforms
-            BuildStonePlatform(new Vector3(-6f, -1.6f, 0f), new Vector3(26f, 3.2f, 4f));
-            BuildStonePlatform(new Vector3(16f, -1.6f, 0f), new Vector3(16f, 3.2f, 4f));
-            BuildStonePlatform(new Vector3(31f, -1.6f, 0f), new Vector3(16f, 3.2f, 4f));
+            // Room width scales cleanly with content
+            float halfW = node.IsBoss ? 16f : 22f;
+            float floorY = -1.6f;
 
-            // Ceiling beam overhang
-            BuildStonePlatform(new Vector3(8f, 8.6f, 0f), new Vector3(22f, 2.2f, 4f));
+            // Main floor segments (with a gap if Dragon's Grasp / Dimension Rift gate room)
+            bool hasMidGap = !node.IsBoss && (node.RequiredAbility == "DragonsGrasp" || node.RequiredAbility == "DimensionRift");
+            if (hasMidGap)
+            {
+                BuildPlatform(new Vector3(-halfW * 0.55f, floorY, 0f), new Vector3(halfW * 0.9f, 3.2f, 4f), groundMat, capMat);
+                BuildPlatform(new Vector3(halfW * 0.55f, floorY, 0f), new Vector3(halfW * 0.9f, 3.2f, 4f), groundMat, capMat);
+                if (node.RequiredAbility == "DragonsGrasp")
+                {
+                    BuildGrappleBlob(new Vector3(0f, 4.6f, 0f));
+                }
+                else
+                {
+                    BuildRiftPlatform(new Vector3(0f, 0.0f, 0f), new Vector3(7.5f, 0.8f, 3.2f));
+                }
+            }
+            else
+            {
+                BuildPlatform(new Vector3(0f, floorY, 0f), new Vector3(halfW * 2f + 4f, 3.2f, 4f), groundMat, capMat);
+            }
 
-            // Pots & props
-            BuildPot(new Vector3(-1.5f, 0.5f, 0f));
-            BuildPot(new Vector3(-0.6f, 0.5f, 0f));
-            BuildPot(new Vector3(18.0f, 0.5f, 0f));
+            // Solid boundary walls so player stays in room bounds
+            BuildPlatform(new Vector3(-halfW - 1.5f, 5f, 0f), new Vector3(1.5f, 16f, 4f), groundMat, null);
+            BuildPlatform(new Vector3(halfW + 1.5f, 5f, 0f), new Vector3(1.5f, 16f, 4f), groundMat, null);
 
-            // Portal & Door back to Cairnwood
-            BuildPortal(new Vector3(-15.5f, 0.1f, 1.2f), ZoneId.ForgottenKeepCellar);
-            BuildDoor(new Vector3(-17.5f, 0f, 0.2f), ZoneId.Cairnwood, new Vector3(26.5f, 1.6f, 0f), "Cairnwood Forest");
+            // Upper platforms for verticality, chests & North exits
+            bool hasNorth = !string.IsNullOrEmpty(node.NorthId);
+            BuildPlatform(new Vector3(-8.5f, 3.0f, 0f), new Vector3(7.5f, 1.0f, 3.2f), groundMat, capMat);
+            BuildPlatform(new Vector3(8.5f, 3.0f, 0f), new Vector3(7.5f, 1.0f, 3.2f), groundMat, capMat);
+            if (hasNorth || node.TotalChests >= 2)
+            {
+                BuildPlatform(new Vector3(0f, 5.8f, 0f), new Vector3(8.0f, 1.0f, 3.2f), groundMat, capMat);
+            }
 
-            // Iconic Hooded Green-and-Gold MAGE (Lv 10) firing glowing red fireballs!
-            SpawnEnemy<MageEnemy>(new Vector3(3.5f, 0.1f, 0f));
-            SpawnEnemy<SkeletonEnemy>(new Vector3(12.5f, 0.1f, 0f));
-            SpawnEnemy<MageEnemy>(new Vector3(25.5f, 0.1f, 0f));
+            // Required Magic Bomb cracked barrier
+            if (node.RequiredAbility == "MagicBomb")
+            {
+                BuildCrackedBarrier(new Vector3(4.5f, 1.6f, 0f));
+                BuildSignpost(new Vector3(2.2f, 0.05f, 1.2f), "Cracked Barrier → Use Magic Bomb [2]");
+            }
 
-            // Cracked Barrier puzzle (destroy with Magic Bomb [2] + [K]!)
-            BuildCrackedBarrier(new Vector3(21.5f, 1.6f, 0f));
-            BuildSignpost(new Vector3(19.2f, 0.1f, 1.2f), "Cracked Wall → Use Magic Bomb [2]");
+            // Chambers of Power: 4 Mageblade Shards rising bridge
+            if (node.RequiredAbility == "4MagebladeShards")
+            {
+                bool has4 = GameState.Instance != null && GameState.Instance.MagebladeShards >= 4;
+                if (has4)
+                {
+                    BuildPlatform(new Vector3(0f, 0.6f, 0f), new Vector3(10f, 0.8f, 3.5f), ProceduralTextures.MakeEmissiveMaterial(new Color(1f, 0.82f, 0.25f), new Color(1f, 0.72f, 0.1f), 1.5f), null);
+                    BuildSignpost(new Vector3(-2.5f, 0.05f, 1.2f), "Mageblade Bridge Raised! Reforge complete.");
+                }
+                else
+                {
+                    BuildSignpost(new Vector3(-2.5f, 0.05f, 1.2f), $"Requires 4 Mageblade Shards ({GameState.Instance?.MagebladeShards ?? 0}/4)");
+                }
+            }
 
-            // Purple Grapple Blob (Dragon's Grasp [3] + [K]!)
-            BuildGrappleBlob(new Vector3(9.5f, 5.2f, 0f));
+            // Multi-room compression navigation inside same MapNodeId
+            bool atFirstSub = subRoom == 0;
+            bool atLastSub = subRoom == node.SubRoomCount - 1;
 
-            // Hidden Dimension Rift bridge (toggle [4] + [K]!) leading to Trinket of Ice secret chest!
-            BuildRiftPlatform(new Vector3(10.5f, 4.0f, 0f), new Vector3(5.5f, 0.6f, 2.6f));
-            BuildRiftPlatform(new Vector3(16.5f, 5.2f, 0f), new Vector3(5.0f, 0.6f, 2.6f));
-            BuildChest(new Vector3(17.5f, 5.5f, 0f), "keep_ice_trinket", 45, 0, TrinketType.Ice);
+            // West Exit (either previous sub-room OR connected West node)
+            if (!atFirstSub)
+            {
+                BuildDoor(new Vector3(-halfW + 1.8f, 0.0f, 0.2f), node.Id, subRoom - 1, new Vector3(halfW - 4.0f, 1.2f, 0f), $"← {node.Name} [{subRoom}/{node.SubRoomCount}]");
+            }
+            else if (!string.IsNullOrEmpty(node.WestId))
+            {
+                var west = WorldGraphDatabase.GetNode(node.WestId);
+                BuildDoor(new Vector3(-halfW + 1.8f, 0.0f, 0.2f), west.Id, Mathf.Max(0, west.SubRoomCount - 1), new Vector3(16f, 1.2f, 0f), $"← {west.Name}");
+            }
 
-            // Wall Switch + Locked Gate
-            var gate = BuildStonePlatform(new Vector3(34.5f, 2.0f, 0f), new Vector3(0.9f, 4.2f, 3.2f));
-            gate.GetComponent<Renderer>().material = ProceduralTextures.MakeLitMaterial(new Color(0.28f, 0.28f, 0.34f));
-            BuildWallSwitch(new Vector3(31.8f, 1.8f, 1.2f), "keep_gate_1", gate);
+            // East Exit (either next sub-room OR connected East node)
+            if (!atLastSub)
+            {
+                BuildDoor(new Vector3(halfW - 1.8f, 0.0f, 0.2f), node.Id, subRoom + 1, new Vector3(-halfW + 4.0f, 1.2f, 0f), $"{node.Name} [{subRoom + 2}/{node.SubRoomCount}] →");
+            }
+            else if (!string.IsNullOrEmpty(node.EastId))
+            {
+                var east = WorldGraphDatabase.GetNode(node.EastId);
+                BuildDoor(new Vector3(halfW - 1.8f, 0.0f, 0.2f), east.Id, 0, new Vector3(-16f, 1.2f, 0f), $"{east.Name} →");
+            }
 
-            // Door to Boss 1: Chamber of The Mageblade
-            BuildDoor(new Vector3(36.8f, 0f, 0.2f), ZoneId.ChamberOfMageblade, new Vector3(-11f, 1.2f, 0f), "Chamber of The Mageblade");
+            // North Exit (only on first/main sub-room for clean graph routing)
+            if (atFirstSub && hasNorth)
+            {
+                var north = WorldGraphDatabase.GetNode(node.NorthId);
+                BuildDoor(new Vector3(0f, 6.3f, 0.2f), north.Id, 0, new Vector3(0f, 1.2f, 0f), $"↑ {north.Name}");
+            }
+
+            // South Exit
+            if (atFirstSub && !string.IsNullOrEmpty(node.SouthId))
+            {
+                var south = WorldGraphDatabase.GetNode(node.SouthId);
+                BuildDoor(new Vector3(-4.0f, 0.0f, 0.2f), south.Id, 0, new Vector3(0f, 4.5f, 0f), $"↓ {south.Name}");
+            }
+
+            // Signpost displaying this node's exact landmarks from the GDD
+            if (!string.IsNullOrEmpty(node.Landmark))
+            {
+                BuildSignpost(new Vector3(-11.5f, 0.05f, 1.2f), node.Landmark);
+            }
+
+            // Portal (checkpoint + fast travel)
+            if (node.HasPortal && atFirstSub)
+            {
+                BuildPortal(new Vector3(-14.2f, 0.1f, 1.2f), node.Id);
+            }
+
+            // Hub NPCs & Healer Fountain
+            if (node.IsHub && atFirstSub)
+            {
+                BuildFountain(new Vector3(-6.5f, 0.05f, 0.8f));
+                BuildNPC(new Vector3(-2.5f, 0.05f, 0.8f), "Shopkeeper", "Browse Swords, Armor & Fire Trinket!", true, false, new Color(0.88f, 0.56f, 0.18f));
+                BuildNPC(new Vector3(2.0f, 0.05f, 0.8f), node.Id == "cairnwood_village" ? "The Elder" : "Town Elder", node.Landmark, false, node.Id == "cairnwood_village", new Color(0.42f, 0.72f, 1f));
+            }
+            else if (node.Id == "cairnwood_forest_w")
+            {
+                BuildNPC(new Vector3(0f, 0.05f, 0.8f), "Master (Spirit)", "Take Magic Bolt! Beware the returning Corruptors.", false, true, new Color(0.55f, 0.85f, 1f));
+            }
+            else if (node.Id == "hall_of_trials")
+            {
+                BuildNPC(new Vector3(0f, 0.05f, 0.8f), "Master (Spirit)", "Use Dimension Rift [4] to see the hidden Realm of the Corruptors!", false, false, new Color(1f, 0.35f, 0.35f));
+            }
+
+            // Treasure Chests matching exact node star count (1 to 3!)
+            if (atFirstSub && node.TotalChests > 0)
+            {
+                Vector3[] chestSpots =
+                {
+                    new Vector3(8.5f, 3.55f, 0f),
+                    new Vector3(-8.5f, 3.55f, 0f),
+                    new Vector3(0f, 6.35f, 0f)
+                };
+                for (int i = 0; i < Mathf.Min(node.TotalChests, 3); i++)
+                {
+                    string chestId = $"{node.Id}_chest_{i}";
+                    int swordReward = (node.Id == "evernight_1" && i == 0) ? 3 :
+                                      (node.Id == "greyhedge_village" && i == 0) ? 5 :
+                                      (node.Id == "purplemoor_crypt" && i == 0) ? 6 : 0;
+                    TrinketType trinketReward = (node.Id == "wellcliff_graveyard" && i == 0) ? TrinketType.Shadow :
+                                                (node.Id == "florennum_city" && i == 0) ? TrinketType.Ice : TrinketType.None;
+                    BuildChest(chestSpots[i], chestId, 25 + Mathf.Abs(node.Coord.x) * 4, swordReward, trinketReward);
+                }
+            }
+
+            // Breakable pots
+            BuildPot(new Vector3(5.5f, 0.5f, 0f));
+            BuildPot(new Vector3(6.6f, 0.5f, 0f));
+
+            // Enemies & Bosses
+            if (node.IsBoss)
+            {
+                SpawnBossForNode(node);
+            }
+            else if (!node.IsHub && node.Id != "hall_of_trials")
+            {
+                SpawnEnemiesForBiome(node.Biome, halfW);
+            }
         }
 
-        private void BuildChamberOfMageblade()
+        private void GetBiomeMaterials(BiomeType biome, out Material groundMat, out Material capMat, out Material bgMat, out bool hasSky)
         {
-            var bg = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            Destroy(bg.GetComponent<Collider>());
-            bg.transform.SetParent(zoneRoot, false);
-            bg.transform.position = new Vector3(0f, 5f, 4.5f);
-            bg.transform.localScale = new Vector3(44f, 22f, 0.5f);
-            bg.GetComponent<Renderer>().material = ProceduralTextures.MakeLitMaterial(new Color(0.22f, 0.14f, 0.18f), ProceduralTextures.GetDungeonBrickTexture(), 0.08f, 0f, new Vector2(8f, 4f));
-
-            BuildStonePlatform(new Vector3(0f, -1.6f, 0f), new Vector3(32f, 3.2f, 4.2f));
-            BuildStonePlatform(new Vector3(-7.5f, 2.6f, 0f), new Vector3(5f, 0.9f, 3.2f));
-            BuildStonePlatform(new Vector3(7.5f, 2.6f, 0f), new Vector3(5f, 0.9f, 3.2f));
-
-            BuildPortal(new Vector3(-13f, 0.1f, 1.2f), ZoneId.ChamberOfMageblade);
-            BuildDoor(new Vector3(-14.5f, 0f, 0.2f), ZoneId.ForgottenKeepCellar, new Vector3(34f, 1.2f, 0f), "Forgotten Keep Cellar");
-            BuildDoor(new Vector3(14.5f, 0f, 0.2f), ZoneId.FlorennumOverseerLair, new Vector3(-11f, 1.2f, 0f), "Overseer's Lair");
-
-            if (GameState.Instance == null || !GameState.Instance.DefeatedBosses.Contains("corruptor_1"))
+            hasSky = biome == BiomeType.Grasslands || biome == BiomeType.Village || biome == BiomeType.City || biome == BiomeType.Wastelands || biome == BiomeType.Ice;
+            switch (biome)
             {
+                case BiomeType.Grasslands:
+                case BiomeType.Village:
+                    groundMat = earthMat; capMat = grassMat; bgMat = brickBgMat; break;
+                case BiomeType.Evernight:
+                case BiomeType.Graveyard:
+                    groundMat = ProceduralTextures.MakeLitMaterial(new Color(0.28f, 0.24f, 0.30f), ProceduralTextures.GetEarthRockTexture());
+                    capMat = ProceduralTextures.MakeLitMaterial(new Color(0.14f, 0.42f, 0.18f), ProceduralTextures.GetGrassTopTexture());
+                    bgMat = ProceduralTextures.MakeLitMaterial(new Color(0.10f, 0.12f, 0.18f), ProceduralTextures.GetDungeonBrickTexture(), 0.05f, 0f, new Vector2(12f, 5f));
+                    break;
+                case BiomeType.Keep:
+                case BiomeType.Dungeon:
+                    groundMat = stoneMat; capMat = null; bgMat = brickBgMat; break;
+                case BiomeType.City:
+                    groundMat = ProceduralTextures.MakeLitMaterial(new Color(0.72f, 0.70f, 0.65f), ProceduralTextures.GetStoneFloorTexture());
+                    capMat = null; bgMat = brickBgMat; break;
+                case BiomeType.Wastelands:
+                    groundMat = ProceduralTextures.MakeLitMaterial(new Color(0.58f, 0.38f, 0.22f), ProceduralTextures.GetEarthRockTexture());
+                    capMat = ProceduralTextures.MakeLitMaterial(new Color(0.46f, 0.34f, 0.16f));
+                    bgMat = brickBgMat; break;
+                case BiomeType.Caves:
+                    groundMat = ProceduralTextures.MakeLitMaterial(new Color(0.32f, 0.30f, 0.34f), ProceduralTextures.GetEarthRockTexture());
+                    capMat = null;
+                    bgMat = ProceduralTextures.MakeLitMaterial(new Color(0.14f, 0.13f, 0.16f), ProceduralTextures.GetDungeonBrickTexture(), 0.05f, 0f, new Vector2(14f, 6f));
+                    break;
+                case BiomeType.Ice:
+                    groundMat = ProceduralTextures.MakeLitMaterial(new Color(0.55f, 0.78f, 0.94f), ProceduralTextures.GetStoneFloorTexture(), 0.45f);
+                    capMat = ProceduralTextures.MakeLitMaterial(new Color(0.95f, 0.98f, 1f), null, 0.3f);
+                    bgMat = brickBgMat; break;
+                case BiomeType.Volcanic:
+                    groundMat = ProceduralTextures.MakeLitMaterial(new Color(0.26f, 0.16f, 0.14f), ProceduralTextures.GetStoneFloorTexture());
+                    capMat = ProceduralTextures.MakeEmissiveMaterial(new Color(0.95f, 0.32f, 0.08f), new Color(1f, 0.28f, 0.05f), 0.7f);
+                    bgMat = ProceduralTextures.MakeLitMaterial(new Color(0.28f, 0.10f, 0.06f), ProceduralTextures.GetDungeonBrickTexture(), 0.05f, 0f, new Vector2(12f, 5f));
+                    break;
+                case BiomeType.Corrupted:
+                default:
+                    groundMat = ProceduralTextures.MakeLitMaterial(new Color(0.26f, 0.12f, 0.26f), ProceduralTextures.GetStoneFloorTexture());
+                    capMat = ProceduralTextures.MakeEmissiveMaterial(new Color(0.75f, 0.12f, 0.28f), new Color(0.9f, 0.1f, 0.25f), 0.6f);
+                    bgMat = ProceduralTextures.MakeLitMaterial(new Color(0.18f, 0.06f, 0.14f), ProceduralTextures.GetDungeonBrickTexture(), 0.05f, 0f, new Vector2(12f, 5f));
+                    break;
+            }
+        }
+
+        private void SpawnBossForNode(MapNode node)
+        {
+            if (GameState.Instance != null && !string.IsNullOrEmpty(node.BossKey) && GameState.Instance.DefeatedBosses.Contains(node.BossKey))
+            {
+                BuildFountain(new Vector3(0f, 0.05f, 0.8f));
+                return;
+            }
+
+            if (node.Id == "chamber_mageblade")
                 SpawnEnemy<CorruptorBoss>(new Vector3(5.5f, 0.05f, 0f));
-            }
-            BuildFountain(new Vector3(-10.5f, 0.05f, 1.0f));
-        }
-
-        private void BuildOverseerLair()
-        {
-            var bg = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            Destroy(bg.GetComponent<Collider>());
-            bg.transform.SetParent(zoneRoot, false);
-            bg.transform.position = new Vector3(0f, 6f, 4.5f);
-            bg.transform.localScale = new Vector3(44f, 24f, 0.5f);
-            bg.GetComponent<Renderer>().material = ProceduralTextures.MakeLitMaterial(new Color(0.24f, 0.18f, 0.34f), ProceduralTextures.GetDungeonBrickTexture(), 0.08f, 0f, new Vector2(8f, 4f));
-
-            BuildStonePlatform(new Vector3(0f, -1.6f, 0f), new Vector3(32f, 3.2f, 4.2f));
-            BuildRiftPlatform(new Vector3(-6.0f, 3.4f, 0f), new Vector3(5.5f, 0.7f, 2.8f));
-            BuildRiftPlatform(new Vector3(6.0f, 3.4f, 0f), new Vector3(5.5f, 0.7f, 2.8f));
-            BuildGrappleBlob(new Vector3(0f, 6.2f, 0f));
-
-            BuildPortal(new Vector3(-13f, 0.1f, 1.2f), ZoneId.FlorennumOverseerLair);
-            BuildDoor(new Vector3(-14.5f, 0f, 0.2f), ZoneId.Cairnwood, new Vector3(-8f, 1.2f, 0f), "Cairnwood Forest");
-            BuildFountain(new Vector3(-10.2f, 0.05f, 1.0f));
-            BuildChest(new Vector3(12.2f, 0.0f, 0f), "overseer_bonus", 80, 6, TrinketType.None); // Magic Sword chest!
-
-            if (GameState.Instance == null || !GameState.Instance.DefeatedBosses.Contains("overseer_2"))
+            else if (node.Id == "overseers_lair")
+                SpawnEnemy<OverseerBoss>(new Vector3(4.5f, 3.2f, 0f));
+            else if (node.Id == "chambers_flame_boss")
             {
-                SpawnEnemy<OverseerBoss>(new Vector3(4.5f, 3.5f, 0f));
+                var b = SpawnEnemy<OverseerBoss>(new Vector3(4.5f, 3.0f, 0f));
+                b.EnemyName = "Flame Boss"; b.Level = 16; b.BossId = "flame_boss_3";
+            }
+            else if (node.Id == "hall_dwarven_kings")
+            {
+                var b = SpawnEnemy<CorruptorBoss>(new Vector3(5.0f, 0.05f, 0f));
+                b.EnemyName = "Corrupted Dwarven King"; b.Level = 18; b.BossId = "dwarven_king_4";
+            }
+            else if (node.IsFinalBoss)
+            {
+                var b = SpawnEnemy<CorruptorBoss>(new Vector3(5.5f, 0.05f, 0f));
+                b.EnemyName = "Master of Chaos"; b.Level = 22; b.MaxHP = 220; b.BossId = "master_of_chaos";
             }
         }
 
-        private GameObject BuildGrassPlatform(Vector3 center, Vector3 size)
+        private void SpawnEnemiesForBiome(BiomeType biome, float halfW)
         {
-            var rock = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            rock.name = "GrassPlatform";
-            rock.transform.SetParent(zoneRoot, false);
-            rock.transform.position = center;
-            rock.transform.localScale = size;
-            rock.GetComponent<Renderer>().material = earthMat;
-
-            // Thick lush green grass cap overhanging the brown rock!
-            var cap = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            Destroy(cap.GetComponent<Collider>());
-            cap.transform.SetParent(rock.transform, false);
-            cap.transform.localPosition = new Vector3(0f, 0.46f, 0f);
-            cap.transform.localScale = new Vector3(1.03f, Mathf.Clamp(0.45f / size.y, 0.14f, 0.35f), 1.04f);
-            cap.GetComponent<Renderer>().material = grassMat;
-
-            return rock;
+            if (biome == BiomeType.Grasslands)
+            {
+                SpawnEnemy<GrasswalkerEnemy>(new Vector3(-3f, 0.3f, 0f));
+                SpawnEnemy<BushBeetleEnemy>(new Vector3(4.5f, 2.2f, 0f));
+            }
+            else if (biome == BiomeType.Keep || biome == BiomeType.Dungeon)
+            {
+                SpawnEnemy<MageEnemy>(new Vector3(3.5f, 0.1f, 0f));
+                SpawnEnemy<SkeletonEnemy>(new Vector3(11.5f, 0.1f, 0f));
+            }
+            else if (biome == BiomeType.Ice)
+            {
+                SpawnEnemy<BushBeetleEnemy>(new Vector3(4.0f, 2.4f, 0f));
+                SpawnEnemy<SkeletonEnemy>(new Vector3(10.0f, 0.1f, 0f));
+            }
+            else
+            {
+                SpawnEnemy<SkeletonEnemy>(new Vector3(3.0f, 0.1f, 0f));
+                SpawnEnemy<MageEnemy>(new Vector3(halfW * 0.45f, 0.1f, 0f));
+            }
         }
 
-        private GameObject BuildStonePlatform(Vector3 center, Vector3 size)
+        private void BuildPlatform(Vector3 center, Vector3 size, Material mainMat, Material capMat)
         {
-            var st = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            st.name = "StonePlatform";
-            st.transform.SetParent(zoneRoot, false);
-            st.transform.position = center;
-            st.transform.localScale = size;
-            st.GetComponent<Renderer>().material = stoneMat;
-            return st;
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = "Platform";
+            go.transform.SetParent(zoneRoot, false);
+            go.transform.position = center;
+            go.transform.localScale = size;
+            go.GetComponent<Renderer>().material = mainMat;
+
+            if (capMat != null)
+            {
+                var cap = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                Destroy(cap.GetComponent<Collider>());
+                cap.transform.SetParent(go.transform, false);
+                cap.transform.localPosition = new Vector3(0f, 0.46f, 0f);
+                cap.transform.localScale = new Vector3(1.03f, Mathf.Clamp(0.42f / size.y, 0.12f, 0.32f), 1.04f);
+                cap.GetComponent<Renderer>().material = capMat;
+            }
         }
 
         private void BuildRiftPlatform(Vector3 center, Vector3 size)
@@ -268,64 +397,32 @@ namespace Swordigo.World
             rp.AddComponent<RiftPlatform>();
         }
 
-        private void BuildSkyMountainsAndClouds()
+        private void BuildSkySilhouettes(BiomeType biome)
         {
-            var greenHillMat = ProceduralTextures.MakeLitMaterial(new Color(0.06f, 0.48f, 0.08f), null, 0.05f);
-            var whiteSnowMat = ProceduralTextures.MakeLitMaterial(new Color(0.96f, 0.98f, 1f), null, 0.05f);
-            var cloudMat = ProceduralTextures.MakeEmissiveMaterial(Color.white, Color.white, 0.35f);
-
-            // Distant green mountains
-            for (int i = -24; i <= 40; i += 14)
+            Color hillCol = biome == BiomeType.Ice ? new Color(0.68f, 0.84f, 0.95f) :
+                            biome == BiomeType.Wastelands ? new Color(0.38f, 0.24f, 0.14f) :
+                            new Color(0.06f, 0.48f, 0.08f);
+            var hillMat = ProceduralTextures.MakeLitMaterial(hillCol, null, 0.05f);
+            var peakMat = ProceduralTextures.MakeLitMaterial(new Color(0.96f, 0.98f, 1f), null, 0.05f);
+            for (int i = -24; i <= 28; i += 14)
             {
                 var hill = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 Destroy(hill.GetComponent<Collider>());
                 hill.transform.SetParent(zoneRoot, false);
                 hill.transform.position = new Vector3(i, -4f, 16f);
                 hill.transform.localScale = new Vector3(16f, 18f, 6f);
-                hill.GetComponent<Renderer>().material = greenHillMat;
+                hill.GetComponent<Renderer>().material = hillMat;
             }
-
-            // Crisp low-poly snow-capped mountains matching screenshot 1!
-            Vector3[] peaks = { new Vector3(-11f, 2f, 22f), new Vector3(3.5f, 3f, 22f), new Vector3(22f, 2.5f, 22f) };
-            foreach (var p in peaks)
+            for (int i = -12; i <= 18; i += 15)
             {
                 var mnt = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 Destroy(mnt.GetComponent<Collider>());
                 mnt.transform.SetParent(zoneRoot, false);
-                mnt.transform.position = p;
+                mnt.transform.position = new Vector3(i, 2.5f, 22f);
                 mnt.transform.localScale = new Vector3(10f, 10f, 3f);
                 mnt.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
-                mnt.GetComponent<Renderer>().material = whiteSnowMat;
+                mnt.GetComponent<Renderer>().material = peakMat;
             }
-
-            // Fluffy white clouds
-            Vector3[] clouds = { new Vector3(-8f, 9f, 18f), new Vector3(1f, 8.2f, 19f), new Vector3(14f, 9.5f, 18f), new Vector3(26f, 8.8f, 18f) };
-            foreach (var c in clouds)
-            {
-                var cl = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                Destroy(cl.GetComponent<Collider>());
-                cl.transform.SetParent(zoneRoot, false);
-                cl.transform.position = c;
-                cl.transform.localScale = new Vector3(4.5f, 1.8f, 1.4f);
-                cl.GetComponent<Renderer>().material = cloudMat;
-            }
-        }
-
-        private void BuildTree(Vector3 basePos)
-        {
-            var trunk = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            Destroy(trunk.GetComponent<Collider>());
-            trunk.transform.SetParent(zoneRoot, false);
-            trunk.transform.position = basePos + Vector3.up * 2.1f;
-            trunk.transform.localScale = new Vector3(0.65f, 2.1f, 0.65f);
-            trunk.GetComponent<Renderer>().material = woodMat;
-
-            var crown = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            Destroy(crown.GetComponent<Collider>());
-            crown.transform.SetParent(zoneRoot, false);
-            crown.transform.position = basePos + Vector3.up * 4.4f;
-            crown.transform.localScale = new Vector3(3.2f, 2.8f, 2.6f);
-            crown.GetComponent<Renderer>().material = ProceduralTextures.MakeLitMaterial(new Color(0.14f, 0.62f, 0.12f), null, 0.08f);
         }
 
         private void BuildFountain(Vector3 pos)
@@ -339,18 +436,14 @@ namespace Swordigo.World
             baseCyl.transform.localPosition = Vector3.up * 0.4f;
             baseCyl.transform.localScale = new Vector3(1.5f, 0.45f, 1.5f);
             baseCyl.GetComponent<Renderer>().material = stoneMat;
-
             var water = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             Destroy(water.GetComponent<Collider>());
             water.transform.SetParent(go.transform, false);
             water.transform.localPosition = Vector3.up * 0.85f;
             water.transform.localScale = new Vector3(1.25f, 0.08f, 1.25f);
             water.GetComponent<Renderer>().material = ProceduralTextures.MakeEmissiveMaterial(new Color(0.2f, 0.7f, 1f), new Color(0.25f, 0.82f, 1f), 1.8f);
-
             var col = go.AddComponent<BoxCollider>();
-            col.center = Vector3.up * 0.7f;
-            col.size = new Vector3(1.8f, 1.5f, 1.8f);
-            col.isTrigger = true;
+            col.center = Vector3.up * 0.7f; col.size = new Vector3(1.8f, 1.5f, 1.8f); col.isTrigger = true;
             go.AddComponent<HealingFountain>();
         }
 
@@ -365,18 +458,14 @@ namespace Swordigo.World
             post.transform.localPosition = Vector3.up * 0.65f;
             post.transform.localScale = new Vector3(0.22f, 1.3f, 0.22f);
             post.GetComponent<Renderer>().material = woodMat;
-
             var board = GameObject.CreatePrimitive(PrimitiveType.Cube);
             Destroy(board.GetComponent<Collider>());
             board.transform.SetParent(go.transform, false);
             board.transform.localPosition = Vector3.up * 1.15f;
             board.transform.localScale = new Vector3(1.5f, 0.65f, 0.16f);
             board.GetComponent<Renderer>().material = woodMat;
-
             var col = go.AddComponent<BoxCollider>();
-            col.center = Vector3.up * 0.9f;
-            col.size = new Vector3(1.6f, 1.6f, 1.2f);
-            col.isTrigger = true;
+            col.center = Vector3.up * 0.9f; col.size = new Vector3(1.6f, 1.6f, 1.2f); col.isTrigger = true;
             go.AddComponent<Signpost>().Message = msg;
         }
 
@@ -396,14 +485,12 @@ namespace Swordigo.World
             var go = new GameObject("Chest_" + id);
             go.transform.SetParent(zoneRoot, false);
             go.transform.position = pos;
-
             var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
             Destroy(body.GetComponent<Collider>());
             body.transform.SetParent(go.transform, false);
             body.transform.localPosition = Vector3.up * 0.4f;
             body.transform.localScale = new Vector3(1.25f, 0.8f, 0.9f);
             body.GetComponent<Renderer>().material = woodMat;
-
             var lid = new GameObject("Lid").transform;
             lid.SetParent(go.transform, false);
             lid.localPosition = new Vector3(0f, 0.8f, 0.45f);
@@ -413,41 +500,33 @@ namespace Swordigo.World
             lidMesh.transform.localPosition = new Vector3(0f, 0.14f, -0.45f);
             lidMesh.transform.localScale = new Vector3(1.28f, 0.32f, 0.94f);
             lidMesh.GetComponent<Renderer>().material = ProceduralTextures.MakeLitMaterial(new Color(0.92f, 0.72f, 0.18f), null, 0.45f);
-
             var col = go.AddComponent<BoxCollider>();
-            col.center = Vector3.up * 0.55f;
-            col.size = new Vector3(1.4f, 1.1f, 1.2f);
-            col.isTrigger = true;
+            col.center = Vector3.up * 0.55f; col.size = new Vector3(1.4f, 1.1f, 1.2f); col.isTrigger = true;
             var chest = go.AddComponent<TreasureChest>();
-            chest.ChestId = id;
-            chest.ShardReward = shards;
-            chest.SwordRewardTier = swordTier;
-            chest.TrinketReward = trinket;
+            chest.ChestId = id; chest.ShardReward = shards; chest.SwordRewardTier = swordTier; chest.TrinketReward = trinket;
             chest.InitLid(lid);
         }
 
-        private void BuildPortal(Vector3 pos, ZoneId zone)
+        private void BuildPortal(Vector3 pos, string nodeId)
         {
-            var go = new GameObject("Portal_" + zone);
+            var go = new GameObject("Portal_" + nodeId);
             go.transform.SetParent(zoneRoot, false);
             go.transform.position = pos + Vector3.up * 1.4f;
-
             var ring = GameObject.CreatePrimitive(PrimitiveType.Cube);
             Destroy(ring.GetComponent<Collider>());
             ring.transform.SetParent(go.transform, false);
             ring.transform.localScale = new Vector3(1.6f, 2.2f, 0.2f);
             ring.GetComponent<Renderer>().material = ProceduralTextures.MakeEmissiveMaterial(new Color(0.28f, 0.78f, 1f), new Color(0.35f, 0.88f, 1f), 2.5f);
-
             var col = go.AddComponent<BoxCollider>();
-            col.size = new Vector3(1.8f, 2.4f, 1.5f);
-            col.isTrigger = true;
-            go.AddComponent<FastTravelPortal>().ZoneId = zone;
-            go.GetComponent<FastTravelPortal>().SetRing(ring.transform);
+            col.size = new Vector3(1.8f, 2.4f, 1.5f); col.isTrigger = true;
+            var p = go.AddComponent<FastTravelPortal>();
+            p.NodeId = nodeId;
+            p.SetRing(ring.transform);
         }
 
-        private void BuildDoor(Vector3 pos, ZoneId target, Vector3 spawn, string label)
+        private void BuildDoor(Vector3 pos, string targetNodeId, int targetSubRoom, Vector3 spawn, string label)
         {
-            var go = new GameObject("Door_" + target);
+            var go = new GameObject("Door_" + targetNodeId);
             go.transform.SetParent(zoneRoot, false);
             go.transform.position = pos + Vector3.up * 1.35f;
 
@@ -457,11 +536,23 @@ namespace Swordigo.World
             arch.transform.localScale = new Vector3(1.8f, 2.7f, 0.6f);
             arch.GetComponent<Renderer>().material = ProceduralTextures.MakeEmissiveMaterial(new Color(0.18f, 0.14f, 0.22f), new Color(0.95f, 0.82f, 0.35f), 0.75f);
 
+            // Floating world label showing where the door leads!
+            var lblGo = new GameObject("DoorLabel");
+            lblGo.transform.SetParent(go.transform, false);
+            lblGo.transform.localPosition = new Vector3(0f, 2.15f, -0.5f);
+            var tm = lblGo.AddComponent<TextMesh>();
+            tm.text = label;
+            tm.fontSize = 36;
+            tm.characterSize = 0.11f;
+            tm.anchor = TextAnchor.MiddleCenter;
+            tm.alignment = TextAlignment.Center;
+            tm.color = new Color(1f, 0.94f, 0.65f);
+
             var col = go.AddComponent<BoxCollider>();
-            col.size = new Vector3(2.2f, 2.9f, 2.0f);
-            col.isTrigger = true;
+            col.size = new Vector3(2.2f, 2.9f, 2.0f); col.isTrigger = true;
             var door = go.AddComponent<ZoneDoor>();
-            door.TargetZone = target;
+            door.TargetNodeId = targetNodeId;
+            door.TargetSubRoom = targetSubRoom;
             door.SpawnPosition = spawn;
             door.Label = label;
         }
@@ -471,30 +562,22 @@ namespace Swordigo.World
             var go = new GameObject("NPC_" + npcName);
             go.transform.SetParent(zoneRoot, false);
             go.transform.position = pos;
-
             var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
             Destroy(body.GetComponent<Collider>());
             body.transform.SetParent(go.transform, false);
             body.transform.localPosition = Vector3.up * 0.75f;
             body.transform.localScale = new Vector3(0.65f, 1.35f, 0.55f);
             body.GetComponent<Renderer>().material = ProceduralTextures.MakeEmissiveMaterial(robeCol, robeCol, 0.45f);
-
             var head = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             Destroy(head.GetComponent<Collider>());
             head.transform.SetParent(go.transform, false);
             head.transform.localPosition = Vector3.up * 1.65f;
             head.transform.localScale = Vector3.one * 0.5f;
             head.GetComponent<Renderer>().material = ProceduralTextures.MakeLitMaterial(new Color(0.95f, 0.82f, 0.68f));
-
             var col = go.AddComponent<BoxCollider>();
-            col.center = Vector3.up * 0.9f;
-            col.size = new Vector3(1.8f, 2.0f, 1.8f);
-            col.isTrigger = true;
+            col.center = Vector3.up * 0.9f; col.size = new Vector3(1.8f, 2.0f, 1.8f); col.isTrigger = true;
             var npc = go.AddComponent<NPCInteractable>();
-            npc.NPCName = npcName;
-            npc.Dialogue = dialogue;
-            npc.IsShopkeeper = isShop;
-            npc.GrantsShadowTrinket = grantsShadow;
+            npc.NPCName = npcName; npc.Dialogue = dialogue; npc.IsShopkeeper = isShop; npc.GrantsShadowTrinket = grantsShadow;
         }
 
         private void BuildCrackedBarrier(Vector3 pos)
@@ -518,41 +601,6 @@ namespace Swordigo.World
             go.transform.localScale = Vector3.one * 0.95f;
             go.GetComponent<Renderer>().material = ProceduralTextures.MakeEmissiveMaterial(new Color(0.76f, 0.22f, 1f), new Color(0.92f, 0.28f, 1f), 2.5f);
             go.AddComponent<GrappleBlob>();
-        }
-
-        private void BuildWallSwitch(Vector3 pos, string id, GameObject linkedGate)
-        {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            go.name = "Switch_" + id;
-            go.transform.SetParent(zoneRoot, false);
-            go.transform.position = pos;
-            go.transform.localScale = new Vector3(0.65f, 0.65f, 0.35f);
-            go.GetComponent<Renderer>().material = ProceduralTextures.MakeLitMaterial(new Color(0.95f, 0.24f, 0.20f));
-            var sw = go.AddComponent<WallSwitch>();
-            sw.SwitchId = id;
-            sw.LinkedGate = linkedGate;
-        }
-
-        private void BuildDungeonRack(Vector3 pos)
-        {
-            for (int i = -1; i <= 1; i += 2)
-            {
-                var rail = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                Destroy(rail.GetComponent<Collider>());
-                rail.transform.SetParent(zoneRoot, false);
-                rail.transform.position = pos + new Vector3(i * 0.6f, 0f, 0f);
-                rail.transform.localScale = new Vector3(0.14f, 3.2f, 0.14f);
-                rail.GetComponent<Renderer>().material = woodMat;
-            }
-            for (int r = -1; r <= 1; r++)
-            {
-                var rung = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                Destroy(rung.GetComponent<Collider>());
-                rung.transform.SetParent(zoneRoot, false);
-                rung.transform.position = pos + new Vector3(0f, r * 0.85f, 0f);
-                rung.transform.localScale = new Vector3(1.4f, 0.14f, 0.14f);
-                rung.GetComponent<Renderer>().material = woodMat;
-            }
         }
 
         private T SpawnEnemy<T>(Vector3 pos) where T : EnemyBase

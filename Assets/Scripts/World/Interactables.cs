@@ -109,6 +109,7 @@ namespace Swordigo.World
     public class FastTravelPortal : MonoBehaviour
     {
         public ZoneId ZoneId;
+        public string NodeId;
         private Transform ring;
 
         public void SetRing(Transform r) => ring = r;
@@ -123,19 +124,23 @@ namespace Swordigo.World
             if (other.GetComponent<PlayerController>() == null) return;
             if (GameState.Instance == null) return;
             GameState.Instance.CheckpointZone = ZoneId;
-            GameState.Instance.CheckpointPos = transform.position + new Vector3(0f, 0.5f, 0f);
-            if (!GameState.Instance.ActivatedPortals.Contains(ZoneId))
+            if (!string.IsNullOrEmpty(NodeId))
             {
-                GameState.Instance.ActivatedPortals.Add(ZoneId);
-                AudioSynthesizer.Play(SfxType.Portal);
-                GameState.Instance.Toast("Portal activated! Checkpoint saved.");
+                GameState.Instance.CheckpointNodeId = NodeId;
+                if (!GameState.Instance.ActivatedPortalNodeIds.Contains(NodeId))
+                {
+                    GameState.Instance.ActivatedPortalNodeIds.Add(NodeId);
+                    AudioSynthesizer.Play(SfxType.Portal);
+                    GameState.Instance.Toast("Portal activated! Checkpoint saved. Press [M] to Fast Travel.");
+                }
             }
+            GameState.Instance.CheckpointPos = transform.position + new Vector3(0f, 0.5f, 0f);
         }
 
         public void UsePortal()
         {
             AudioSynthesizer.Play(SfxType.Portal);
-            GameState.Instance?.Toast("Checkpoint saved! Press [M] to Fast Travel via Map.");
+            GameState.Instance?.Toast("Checkpoint saved! Press [M] to open Hexagon World Map.");
         }
     }
 
@@ -225,14 +230,21 @@ namespace Swordigo.World
     public class ZoneDoor : MonoBehaviour
     {
         public ZoneId TargetZone;
+        public string TargetNodeId;
+        public int TargetSubRoom = 0;
         public Vector3 SpawnPosition;
         public string Label;
 
         public void EnterDoor()
         {
-            if (WorldBuilder.Instance != null)
+            if (WorldBuilder.Instance == null) return;
+            AudioSynthesizer.Play(SfxType.Portal);
+            if (!string.IsNullOrEmpty(TargetNodeId))
             {
-                AudioSynthesizer.Play(SfxType.Portal);
+                WorldBuilder.Instance.LoadNode(TargetNodeId, SpawnPosition, TargetSubRoom);
+            }
+            else
+            {
                 WorldBuilder.Instance.LoadZone(TargetZone, SpawnPosition);
             }
         }
@@ -241,7 +253,7 @@ namespace Swordigo.World
         {
             if (other.GetComponent<PlayerController>() != null)
             {
-                GameState.Instance?.Toast($"Press [E] to enter {Label}");
+                GameState.Instance?.Toast($"Press [E] → {Label}");
             }
         }
     }

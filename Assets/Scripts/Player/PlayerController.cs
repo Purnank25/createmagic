@@ -442,7 +442,7 @@ namespace Swordigo.Player
             GameState.Instance.RespawnAfterDeath();
             if (WorldBuilder.Instance != null)
             {
-                WorldBuilder.Instance.LoadZone(GameState.Instance.CheckpointZone, GameState.Instance.CheckpointPos);
+                WorldBuilder.Instance.LoadNode(GameState.Instance.CheckpointNodeId, GameState.Instance.CheckpointPos, 0);
             }
             else
             {

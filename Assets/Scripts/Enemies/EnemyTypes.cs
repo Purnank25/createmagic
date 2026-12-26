@@ -169,7 +169,7 @@ namespace Swordigo.Enemies
             transform.position += new Vector3(patrolDir * 2.5f * Time.deltaTime, 0f, 0f);
             if (transform.position.x > homePos.x + 3.2f) patrolDir = -1f;
             if (transform.position.x < homePos.x - 3.2f) patrolDir = 1f;
-            transform.localScale = new Vector3(patrolDir, 1f, 1f);
+            transform.rotation = Quaternion.Euler(0f, patrolDir >= 0f ? 0f : 180f, 0f);
         }
     }
 
@@ -242,7 +242,7 @@ namespace Swordigo.Enemies
             if (PlayerController.Instance == null) return;
             float dx = PlayerController.Instance.transform.position.x - transform.position.x;
             float face = dx >= 0 ? -1f : 1f;
-            transform.localScale = new Vector3(face, 1f, 1f);
+            transform.rotation = Quaternion.Euler(0f, face >= 0f ? 0f : 180f, 0f);
 
             if (Mathf.Abs(dx) > 16f) return;
 
@@ -317,7 +317,7 @@ namespace Swordigo.Enemies
             float dx = PlayerController.Instance.transform.position.x - transform.position.x;
             if (Mathf.Abs(dx) > 9.5f) return;
             float dir = Mathf.Sign(dx);
-            transform.localScale = new Vector3(dir, 1f, 1f);
+            transform.rotation = Quaternion.Euler(0f, dir >= 0f ? 0f : 180f, 0f);
             if (Mathf.Abs(dx) > 1.0f)
             {
                 transform.position += new Vector3(dir * 3.1f * Time.deltaTime, 0f, 0f);
@@ -380,7 +380,7 @@ namespace Swordigo.Enemies
             if (PlayerController.Instance == null) return;
             float dx = PlayerController.Instance.transform.position.x - transform.position.x;
             float dir = Mathf.Sign(dx);
-            transform.localScale = new Vector3(-dir, 1f, 1f);
+            transform.rotation = Quaternion.Euler(0f, -dir >= 0f ? 0f : 180f, 0f);
 
             if (!phase2 && CurrentHP <= MaxHP / 2)
             {

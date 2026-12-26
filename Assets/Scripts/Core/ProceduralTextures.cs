@@ -12,6 +12,7 @@ namespace Swordigo.Core
         private static Sprite circleSprite;
         private static Sprite heartSprite;
         private static Sprite shardSprite;
+        private static Sprite hexSprite;
 
         public static Material MakeLitMaterial(Color color, Texture2D tex = null, float smoothness = 0.15f, float metallic = 0f, Vector2? tiling = null)
         {
@@ -260,6 +261,37 @@ namespace Swordigo.Core
             tex.Apply();
             shardSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 48);
             return shardSprite;
+        }
+
+        public static Sprite GetHexSprite()
+        {
+            if (hexSprite != null) return hexSprite;
+            int size = 64;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            for (int y = 0; y < size; y++)
+            {
+                float py = (y / (float)(size - 1)) * 2f - 1f;
+                for (int x = 0; x < size; x++)
+                {
+                    float px = (x / (float)(size - 1)) * 2f - 1f;
+                    // Flat-top hexagon SDF
+                    float ax = Mathf.Abs(px);
+                    float ay = Mathf.Abs(py);
+                    float d = Mathf.Max(ay, ax * 0.866f + ay * 0.5f);
+                    if (d <= 0.92f)
+                    {
+                        bool rim = d > 0.78f;
+                        tex.SetPixel(x, y, rim ? new Color(1f, 0.95f, 0.80f, 1f) : new Color(1f, 1f, 1f, 0.94f));
+                    }
+                    else
+                    {
+                        tex.SetPixel(x, y, Color.clear);
+                    }
+                }
+            }
+            tex.Apply();
+            hexSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 64);
+            return hexSprite;
         }
     }
 }

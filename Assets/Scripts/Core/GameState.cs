@@ -35,6 +35,15 @@ namespace Swordigo.Core
         public ZoneId CheckpointZone = ZoneId.Cairnwood;
         public Vector3 CheckpointPos = new Vector3(-8f, 1.5f, 0f);
 
+        // Full 52-node Hexagon World Graph tracking
+        public string CurrentNodeId = "cairnwood_village";
+        public int CurrentSubRoom = 0;
+        public string CheckpointNodeId = "cairnwood_village";
+        public string ActiveQuestNodeId = "cairnwood_forest_w";
+        public HashSet<string> DiscoveredNodeIds = new HashSet<string>();
+        public HashSet<string> ActivatedPortalNodeIds = new HashSet<string>();
+        public HashSet<string> StoryFlags = new HashSet<string>();
+
         // Spells (all 4 unlocked early/progressive; Magic Bolt start, others discovered or quick-accessible)
         public HashSet<SpellType> UnlockedSpells = new HashSet<SpellType>();
         public SpellType EquippedSpell = SpellType.MagicBolt;
@@ -97,6 +106,11 @@ namespace Swordigo.Core
 
             DiscoveredZones.Add(ZoneId.Cairnwood);
             ActivatedPortals.Add(ZoneId.Cairnwood);
+            DiscoveredNodeIds.Add("cairnwood_village");
+            ActivatedPortalNodeIds.Add("cairnwood_village");
+            CurrentNodeId = "cairnwood_village";
+            CheckpointNodeId = "cairnwood_village";
+            ActiveQuestNodeId = "cairnwood_forest_w";
             MaxHP = 8;
             CurrentHP = 8;
             MaxEnergy = 100f;
@@ -399,10 +413,49 @@ namespace Swordigo.Core
 
         public float GetCompletionPercent()
         {
-            float zonesPart = (DiscoveredZones.Count / (float)SwordigoDatabase.Zones.Length) * 35f;
-            float chestsPart = (OpenedChests.Count / (float)Mathf.Max(1, TotalChestsInWorld)) * 35f;
-            float bossPart = (DefeatedBosses.Count / 2f) * 30f;
-            return Mathf.Clamp(zonesPart + chestsPart + bossPart, 0f, 100f);
+            int count100 = 0;
+            int found100 = 0;
+            foreach (var n in Swordigo.World.WorldGraphDatabase.AllNodes)
+            {
+                if (n.ExcludedFrom100Percent) continue;
+                count100++;
+                if (DiscoveredNodeIds.Contains(n.Id)) found100++;
+            }
+            float mapPart = count100 > 0 ? (found100 / (float)count100) * 55f : 0f;
+            float chestsPart = (OpenedChests.Count / 36f) * 25f;
+            float bossPart = (DefeatedBosses.Count / 5f) * 20f;
+            return Mathf.Clamp(mapPart + chestsPart + bossPart, 0f, 100f);
+        }
+
+        public int GetCollectedChestsForNode(string nodeId)
+        {
+            int count = 0;
+            string prefix = nodeId + "_chest_";
+            foreach (var c in OpenedChests)
+            {
+                if (c.StartsWith(prefix)) count++;
+            }
+            return count;
+        }
+
+        public void RegisterNodeVisit(string nodeId)
+        {
+            if (string.IsNullOrEmpty(nodeId)) return;
+            CurrentNodeId = nodeId;
+            DiscoveredNodeIds.Add(nodeId);
+            if (nodeId == "cairnwood_forest_w" && ActiveQuestNodeId == "cairnwood_forest_w")
+                ActiveQuestNodeId = "chamber_mageblade";
+            else if (nodeId == "chamber_mageblade" && ActiveQuestNodeId == "chamber_mageblade")
+                ActiveQuestNodeId = "overseers_lair";
+            else if (nodeId == "overseers_lair" && ActiveQuestNodeId == "overseers_lair")
+                ActiveQuestNodeId = "chambers_flame_boss";
+            else if (nodeId == "chambers_flame_boss" && ActiveQuestNodeId == "chambers_flame_boss")
+                ActiveQuestNodeId = "hall_dwarven_kings";
+            else if (nodeId == "hall_dwarven_kings" && ActiveQuestNodeId == "hall_dwarven_kings")
+                ActiveQuestNodeId = "chambers_of_power";
+            else if (nodeId == "chambers_of_power" && ActiveQuestNodeId == "chambers_of_power")
+                ActiveQuestNodeId = "lair_of_death";
+            OnStatsChanged?.Invoke();
         }
 
         public void Toast(string msg)
