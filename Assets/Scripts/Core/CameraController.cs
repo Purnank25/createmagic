@@ -7,13 +7,18 @@ namespace Swordigo.Core
         public static CameraController Instance { get; private set; }
 
         public Transform Target;
-        public Vector3 BaseOffset = new Vector3(0f, 1.8f, -13.5f);
-        public float SmoothSpeed = 6.5f;
-        public float LookAheadX = 1.6f;
+        public Transform CutsceneTarget;
+        public Vector3? CutscenePoint;
+        public Vector3 BaseOffset = new Vector3(0f, 1.8f, -17.5f);
+        public float SmoothTimeX = 0.16f;
+        public float SmoothTimeY = 0.22f;
+        public float LookAheadX = 1.4f;
+        public float MinY = -20f;
 
         private float shakeTimer = 0f;
         private float shakeStrength = 0f;
         private float curLookAhead = 0f;
+        private Vector3 smoothVelocity = Vector3.zero;
         private Camera cam;
 
         private Color normalBg = new Color(0.06f, 0.24f, 0.88f);
@@ -26,9 +31,9 @@ namespace Swordigo.Core
             cam = GetComponent<Camera>();
             if (cam != null)
             {
-                cam.fieldOfView = 42f;
+                cam.fieldOfView = 36f;
                 cam.nearClipPlane = 0.3f;
-                cam.farClipPlane = 200f;
+                cam.farClipPlane = 260f;
                 cam.clearFlags = CameraClearFlags.SolidColor;
                 cam.backgroundColor = normalBg;
             }
@@ -116,18 +121,31 @@ namespace Swordigo.Core
 
         private void LateUpdate()
         {
-            if (Target == null) return;
+            Transform activeTarget = CutsceneTarget != null ? CutsceneTarget : Target;
+            if (activeTarget == null && !CutscenePoint.HasValue) return;
 
-            float facing = Target.localScale.x >= 0 ? 1f : -1f;
-            curLookAhead = Mathf.Lerp(curLookAhead, facing * LookAheadX, Time.deltaTime * 3.5f);
+            Vector3 focusPos = CutscenePoint.HasValue ? CutscenePoint.Value : activeTarget.position;
+            float facing = (CutscenePoint.HasValue || CutsceneTarget != null) ? 0f : (Target.localScale.x >= 0 ? 1f : -1f);
+            curLookAhead = Mathf.Lerp(curLookAhead, facing * LookAheadX, Time.deltaTime * 2.8f);
 
+            float rawY = focusPos.y + BaseOffset.y;
             Vector3 desired = new Vector3(
-                Target.position.x + BaseOffset.x + curLookAhead,
-                Mathf.Max(-2.5f, Target.position.y + BaseOffset.y),
+                focusPos.x + BaseOffset.x + curLookAhead,
+                CutscenePoint.HasValue ? rawY : Mathf.Max(MinY, rawY),
                 BaseOffset.z
             );
 
-            Vector3 smoothed = Vector3.Lerp(transform.position, desired, Time.deltaTime * SmoothSpeed);
+            // Snap immediately if far away (e.g. scene transition / teleport)
+            if (Vector3.Distance(transform.position, desired) > 18f)
+            {
+                transform.position = desired;
+                smoothVelocity = Vector3.zero;
+            }
+
+            float sx = Mathf.SmoothDamp(transform.position.x, desired.x, ref smoothVelocity.x, SmoothTimeX);
+            float sy = Mathf.SmoothDamp(transform.position.y, desired.y, ref smoothVelocity.y, SmoothTimeY);
+            float sz = Mathf.SmoothDamp(transform.position.z, desired.z, ref smoothVelocity.z, SmoothTimeX);
+            Vector3 smoothed = new Vector3(sx, sy, sz);
 
             if (shakeTimer > 0f)
             {
@@ -137,7 +155,7 @@ namespace Swordigo.Core
             }
 
             transform.position = smoothed;
-            transform.rotation = Quaternion.Euler(4f, 0f, 0f);
+            transform.rotation = Quaternion.Euler(2f, 0f, 0f);
         }
     }
 }

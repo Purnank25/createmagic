@@ -8,6 +8,343 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/World/001_town_herohouse.unity
+    guid: 31564ce6db294cf4e80a07811bfa8403
+  - enabled: 1
+    path: Assets/Scenes/World/002_town_part1.unity
+    guid: 0882572f664a4bf4da9cff6f37c1c258
+  - enabled: 1
+    path: Assets/Scenes/World/003_town_elderhouse.unity
+    guid: 92629cc9cf2a01f4d86c96bcc3c05ae5
+  - enabled: 1
+    path: Assets/Scenes/World/004_town_healerhouse.unity
+    guid: 2736035b64372644dbc029ccfa5da91c
+  - enabled: 1
+    path: Assets/Scenes/World/005_town_shop.unity
+    guid: 5003133f1f5c47342baf63e62dc09fbc
+  - enabled: 1
+    path: Assets/Scenes/World/006_town_secrethouse.unity
+    guid: 10d142df5d081774fa6531bce800ce87
+  - enabled: 1
+    path: Assets/Scenes/World/007_town_woods1.unity
+    guid: c790dd5230273944fa7ba78b469072df
+  - enabled: 1
+    path: Assets/Scenes/World/008_town_woods_end.unity
+    guid: 36fe32e02d0897945819a4cc622c0e93
+  - enabled: 1
+    path: Assets/Scenes/World/009_plains_cave0.unity
+    guid: 77e10fb18237f934198689cc24696cd1
+  - enabled: 1
+    path: Assets/Scenes/World/010_plains_caveFirst.unity
+    guid: 48a965fc7a31a164cab24ed89b2d3b1a
+  - enabled: 1
+    path: Assets/Scenes/World/011_plains_house1.unity
+    guid: 9c5003f5207be434b92d315d7bed1040
+  - enabled: 1
+    path: Assets/Scenes/World/012_plains_part1.unity
+    guid: b4f8912ac25780f40ac34244f0cc2db5
+  - enabled: 1
+    path: Assets/Scenes/World/013_plains_part2.unity
+    guid: f24994b6aced2264ea74ebdd3521b926
+  - enabled: 1
+    path: Assets/Scenes/World/014_plains_part3.unity
+    guid: 5fb7f5d2c4e028247af761e1d3577bae
+  - enabled: 1
+    path: Assets/Scenes/World/015_plains_part4.unity
+    guid: 94fba81aeda3e704398fdd0fa6c25294
+  - enabled: 1
+    path: Assets/Scenes/World/016_plains_tower1.unity
+    guid: 7d3d3b0fbae5f0d4c8c3ee6ec18cab85
+  - enabled: 1
+    path: Assets/Scenes/World/017_plains_woodkeep.unity
+    guid: e74e91a9877c29344a408dd2600c97c4
+  - enabled: 1
+    path: Assets/Scenes/World/018_plains_woodkeep2.unity
+    guid: 2aa613dbb43199f4bbeb43f646e207a3
+  - enabled: 1
+    path: Assets/Scenes/World/019_plains_woodkeep3.unity
+    guid: bb6a607a2cf5a7f44954dcdbfcd6b8e7
+  - enabled: 1
+    path: Assets/Scenes/World/020_plains_woodkeep_cellar.unity
+    guid: 1fdf7ef11cc9c004bbf8bc420f526169
+  - enabled: 1
+    path: Assets/Scenes/World/021_plains_woodkeep_entrance.unity
+    guid: 7623daaf5fbc0a649aa037e179ca15e0
+  - enabled: 1
+    path: Assets/Scenes/World/022_grass_house.unity
+    guid: 3e0fc65722cfaab4b902814cbcd876b2
+  - enabled: 1
+    path: Assets/Scenes/World/023_grass_part1.unity
+    guid: 53aa1f0bf44291a49bd493a4aa662a7e
+  - enabled: 1
+    path: Assets/Scenes/World/024_grass_part2.unity
+    guid: 90cc6d44da8a8464584bcceccea89c43
+  - enabled: 1
+    path: Assets/Scenes/World/025_grass_part3.unity
+    guid: 689d10798e9603a4da03e709f9e65cfa
+  - enabled: 1
+    path: Assets/Scenes/World/026_forest_cave0.unity
+    guid: db1acb4367594ae49a10125f774bb170
+  - enabled: 1
+    path: Assets/Scenes/World/027_forest_cave1.unity
+    guid: 4fbcedb3a3bc77a4788caf49a2045f24
+  - enabled: 1
+    path: Assets/Scenes/World/028_forest_cave2.unity
+    guid: f085adc4b860ad94a8394361223b66c0
+  - enabled: 1
+    path: Assets/Scenes/World/029_forest_cave3.unity
+    guid: 452ae9c7b8b5c8442acc952bdbbead3d
+  - enabled: 1
+    path: Assets/Scenes/World/030_forest_cave4.unity
+    guid: 5903d713defdefe4ba76d568accf16c8
+  - enabled: 1
+    path: Assets/Scenes/World/031_forest_cave5.unity
+    guid: 79ef8f422d085d04181e93ae6c17ed5a
+  - enabled: 1
+    path: Assets/Scenes/World/032_forest_part1.unity
+    guid: 3c247547b27cd4f4686ce7967593ac82
+  - enabled: 1
+    path: Assets/Scenes/World/033_forest_part2.unity
+    guid: 24904a7aed5ee4849a162d542dcd133e
+  - enabled: 1
+    path: Assets/Scenes/World/034_beyond_graveyard.unity
+    guid: ca03a483b3bc0f042a4ab5053ad1e96b
+  - enabled: 1
+    path: Assets/Scenes/World/035_grove_crypt1.unity
+    guid: cc714b453e447f14eab6516e5c1452f5
+  - enabled: 1
+    path: Assets/Scenes/World/036_grove_graveyard.unity
+    guid: 1dfb8db6b25c5194abc3ece31294d20e
+  - enabled: 1
+    path: Assets/Scenes/World/037_grove_part1.unity
+    guid: 803920d69761fd149a842376d7f24ccb
+  - enabled: 1
+    path: Assets/Scenes/World/038_grove_part2.unity
+    guid: 52377c73ef4b5ed44ad154a89bd8fa39
+  - enabled: 1
+    path: Assets/Scenes/World/039_grove_sacred.unity
+    guid: 67cfc065aebe58e41ab3a7844330c6e2
+  - enabled: 1
+    path: Assets/Scenes/World/040_lowergrove_part1.unity
+    guid: 9b287c70eb0e51b4b9375fa1746d5012
+  - enabled: 1
+    path: Assets/Scenes/World/041_florennum_cave1.unity
+    guid: 92707b5e596f74d4b9e5160d92c587ce
+  - enabled: 1
+    path: Assets/Scenes/World/042_florennum_healerhouse.unity
+    guid: ef9ad84ea716e7741873d75a68e326fe
+  - enabled: 1
+    path: Assets/Scenes/World/043_florennum_jail_boss.unity
+    guid: 22d7cb2bbf6aacb43aaf219281f5d98c
+  - enabled: 1
+    path: Assets/Scenes/World/044_florennum_jail_part1.unity
+    guid: bbf7c0ca63aa3fe49be3f5139c0ff9c5
+  - enabled: 1
+    path: Assets/Scenes/World/045_florennum_jail_part2.unity
+    guid: 54fe47173175ee04d85b68ca0e46d512
+  - enabled: 1
+    path: Assets/Scenes/World/046_florennum_part1.unity
+    guid: af18d0c4bbb6a4f4fb89b7486d8502fd
+  - enabled: 1
+    path: Assets/Scenes/World/047_florennum_shop.unity
+    guid: 78152b185eea4da47b761ed947c77d3d
+  - enabled: 1
+    path: Assets/Scenes/World/048_florennum_tower1.unity
+    guid: 4ccb22a3f5440e24db257e6d4aab031e
+  - enabled: 1
+    path: Assets/Scenes/World/049_florennum_tower2.unity
+    guid: 99b69dded3892bc44b47b101a2b7e1d1
+  - enabled: 1
+    path: Assets/Scenes/World/050_florennum_towertop.unity
+    guid: 95826d4f0f67c59418a094866f16d091
+  - enabled: 1
+    path: Assets/Scenes/World/051_florennum_wall1.unity
+    guid: 6dbb727fa631446428ee58242d9bdce5
+  - enabled: 1
+    path: Assets/Scenes/World/052_wasteland_cave.unity
+    guid: ec8ae3b61bceb50438493451de232058
+  - enabled: 1
+    path: Assets/Scenes/World/053_wasteland_cave1.unity
+    guid: e34fda2b960235e41807851da7ef0c92
+  - enabled: 1
+    path: Assets/Scenes/World/054_wasteland_cave_snowy.unity
+    guid: f73bbc815515574409b34db135917625
+  - enabled: 1
+    path: Assets/Scenes/World/055_wasteland_house1.unity
+    guid: b2d834f12ae6c3b4ea9997f5fc0e813a
+  - enabled: 1
+    path: Assets/Scenes/World/056_wasteland_part1.unity
+    guid: cdb6a727cd266944a9998e58d560488e
+  - enabled: 1
+    path: Assets/Scenes/World/057_wasteland_part2.unity
+    guid: 6e42c41222f80d6429ab88d8e30df99e
+  - enabled: 1
+    path: Assets/Scenes/World/058_wasteland_part3.unity
+    guid: 330fbde3f24f4e746aa9ace884ad616c
+  - enabled: 1
+    path: Assets/Scenes/World/059_wasteland_part4.unity
+    guid: dc74b9395c86a81409ef713fff346520
+  - enabled: 1
+    path: Assets/Scenes/World/060_wasteland_town.unity
+    guid: 657b733052a8c3540a56642b1d3c2bcf
+  - enabled: 1
+    path: Assets/Scenes/World/061_wasteland_town_healerhouse.unity
+    guid: fd9a4afaccd84a14fbb07f2e194eb32a
+  - enabled: 1
+    path: Assets/Scenes/World/062_wasteland_town_secrethouse.unity
+    guid: f847703a2d6d5a94a9f8606339add1ce
+  - enabled: 1
+    path: Assets/Scenes/World/063_wasteland_town_shop.unity
+    guid: 69d0c1dced3b9734a8cc3437bdc6f364
+  - enabled: 1
+    path: Assets/Scenes/World/064_thecave_crypt1.unity
+    guid: 73e18b6818a050944b94b3a68ddf49bd
+  - enabled: 1
+    path: Assets/Scenes/World/065_thecave_crypt2.unity
+    guid: 55aee54a1f9a01243acf1c0ffecfcfbd
+  - enabled: 1
+    path: Assets/Scenes/World/066_thecave_part1.unity
+    guid: b701f8fcb2356e84eb4255c3025ab8f9
+  - enabled: 1
+    path: Assets/Scenes/World/067_thecave_part11.unity
+    guid: 673f70f1ead8f564b9a7f887aa35110c
+  - enabled: 1
+    path: Assets/Scenes/World/068_thecave_part12.unity
+    guid: 9c8dddb7d95b6514fa763b04b4a32a37
+  - enabled: 1
+    path: Assets/Scenes/World/069_thecave_part121.unity
+    guid: 15bf02e1b4c3eb342803101bcdcbb2c9
+  - enabled: 1
+    path: Assets/Scenes/World/070_thecave_part13.unity
+    guid: 51c47970b5bafbe429a618bfaab7b02a
+  - enabled: 1
+    path: Assets/Scenes/World/071_thecave_part131.unity
+    guid: 3bed47fac699c3f44b145da8107819d2
+  - enabled: 1
+    path: Assets/Scenes/World/072_thecave_part132.unity
+    guid: d7fe0e1e2f2715847879aa37ffeb3a20
+  - enabled: 1
+    path: Assets/Scenes/World/073_thecave_part14.unity
+    guid: 38a2f83ee810ea54d935b2c5d1787a75
+  - enabled: 1
+    path: Assets/Scenes/World/074_thecave_part141.unity
+    guid: 18f00ade5ef79c8448860444093c2c18
+  - enabled: 1
+    path: Assets/Scenes/World/075_thecave_part1411.unity
+    guid: 43104b4bd3689c040944293e65c5635b
+  - enabled: 1
+    path: Assets/Scenes/World/076_thecave_part142.unity
+    guid: a3f4a94b6886e5741ab5c81445b6d9bf
+  - enabled: 1
+    path: Assets/Scenes/World/077_thecave_part1421.unity
+    guid: d454388027c4bef45ba1c1e6fb309a71
+  - enabled: 1
+    path: Assets/Scenes/World/078_thecave_part15.unity
+    guid: 89bba90842c00ee45955636e9ff100a1
+  - enabled: 1
+    path: Assets/Scenes/World/079_thecave_part2.unity
+    guid: 05574b6c32563724e8d5e9d112662c02
+  - enabled: 1
+    path: Assets/Scenes/World/080_thecave_part21.unity
+    guid: 9a4d9d2b6bea84a458502ea6198d0f9f
+  - enabled: 1
+    path: Assets/Scenes/World/081_thecave_part22.unity
+    guid: dbb52345896e9d54fb55c6b0b115258c
+  - enabled: 1
+    path: Assets/Scenes/World/082_thecave_part23.unity
+    guid: d4fa40fa2978c6848bbf17f980cf1398
+  - enabled: 1
+    path: Assets/Scenes/World/083_thecave_part24.unity
+    guid: 354da4beb78b9964c9b4d7d085bbfe8d
+  - enabled: 1
+    path: Assets/Scenes/World/084_fire_part1.unity
+    guid: b1d4fddb83c0b5844b6fc62c97fbf43d
+  - enabled: 1
+    path: Assets/Scenes/World/085_fire_part2.unity
+    guid: 680282e8e7b635d49a8ff07de0c8da10
+  - enabled: 1
+    path: Assets/Scenes/World/086_fire_part3.unity
+    guid: ee6cf51d87a67b04c820a54ef9845472
+  - enabled: 1
+    path: Assets/Scenes/World/087_fire_part31.unity
+    guid: 8c2edfc3aa766f64baec1cf181ceaa60
+  - enabled: 1
+    path: Assets/Scenes/World/088_fire_part4.unity
+    guid: f90b4d64d57d28947b92fc8948e57b5b
+  - enabled: 1
+    path: Assets/Scenes/World/089_fire_part5.unity
+    guid: 1d1e8b61179a83e4eaf033a84f820d0f
+  - enabled: 1
+    path: Assets/Scenes/World/090_fire_partBoss.unity
+    guid: 3c902e9535039ad428d24ca62568fd94
+  - enabled: 1
+    path: Assets/Scenes/World/091_snowy_cave1.unity
+    guid: 2163d29722e603748941ae1a64853e48
+  - enabled: 1
+    path: Assets/Scenes/World/092_snowy_cave2.unity
+    guid: f713d48a5b573bb42b49e78a98c13a27
+  - enabled: 1
+    path: Assets/Scenes/World/093_snowy_part1.unity
+    guid: 366050f91392ead4087a7491f7c3101a
+  - enabled: 1
+    path: Assets/Scenes/World/094_snowy_part2.unity
+    guid: 8e564786b0787a5498cd0c3875372e32
+  - enabled: 1
+    path: Assets/Scenes/World/095_snowy_part3.unity
+    guid: f5f60b8e30f748b459fbabe17c971246
+  - enabled: 1
+    path: Assets/Scenes/World/096_snowy_part4.unity
+    guid: 4088d6e0852e7764eb0a41de0f69976b
+  - enabled: 1
+    path: Assets/Scenes/World/097_icecastle_part1.unity
+    guid: 34ce731dc18d1b046927ad7f419342c7
+  - enabled: 1
+    path: Assets/Scenes/World/098_icecastle_part11.unity
+    guid: d5b6b2013d206fd40994cab88c5dcb33
+  - enabled: 1
+    path: Assets/Scenes/World/099_icecastle_part2.unity
+    guid: 4987a560026ba804398e47d24b2fd69f
+  - enabled: 1
+    path: Assets/Scenes/World/100_icecastle_part3.unity
+    guid: 9ebe408daa6009a42a4511ffba90d17a
+  - enabled: 1
+    path: Assets/Scenes/World/101_icecastle_part4.unity
+    guid: 338b0fa6091ca25489a95afdf05b3efd
+  - enabled: 1
+    path: Assets/Scenes/World/102_icecastle_part5.unity
+    guid: 3a012d0d7354c0f42a005a73332595dd
+  - enabled: 1
+    path: Assets/Scenes/World/103_icecastle_partBoss.unity
+    guid: 0576d17e0b295b542b4cf7e3aa608948
+  - enabled: 1
+    path: Assets/Scenes/World/104_worldsend_part1.unity
+    guid: bf5e5c44519b0e3488d25707578aac51
+  - enabled: 1
+    path: Assets/Scenes/World/105_worldsend_part2.unity
+    guid: 228a21ff81e7522489c2e94d8da47ae2
+  - enabled: 1
+    path: Assets/Scenes/World/106_worldsend_part3.unity
+    guid: 8e7b6bbcf821e4f4ab5cd11e0732e2d3
+  - enabled: 1
+    path: Assets/Scenes/World/107_worldsend_part4.unity
+    guid: f10971492bd99374a84f528c045e56bd
+  - enabled: 1
+    path: Assets/Scenes/World/108_worldsend_part5.unity
+    guid: cca373ce7bc04c34dbd473881126de13
+  - enabled: 1
+    path: Assets/Scenes/World/109_worldsend_part6.unity
+    guid: a104daa6c57dc2041ba361b810555d34
+  - enabled: 1
+    path: Assets/Scenes/World/110_worldsend_part7.unity
+    guid: 4ef11b5b2f2a5be4a9b9c8373658d3ce
+  - enabled: 1
+    path: Assets/Scenes/World/111_worldsend_part8.unity
+    guid: 3af3c610b49b9294ba12bc7a606f507a
+  - enabled: 1
+    path: Assets/Scenes/World/112_worldsend_part9.unity
+    guid: d586cb5c19ed2da4f81fd6faf18ce776
   m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

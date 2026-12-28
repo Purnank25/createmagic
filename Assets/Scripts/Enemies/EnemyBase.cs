@@ -134,6 +134,29 @@ namespace Swordigo.Enemies
                 GameState.Instance.DefeatedBosses.Add(BossId);
                 PickupItem.Spawn(transform.position, PickupType.MagebladeShard, 1);
                 GameState.Instance.Toast($"Defeated {EnemyName}!");
+
+                if (BossId == "master_of_chaos")
+                {
+                    GrimoireSystem.Instance?.TriggerEpilogue();
+                }
+                else if (BossId == "corruptor_1")
+                {
+                    GameState.Instance.MagebladeShards = Mathf.Max(GameState.Instance.MagebladeShards, 1);
+                }
+                else if (BossId == "overseer_2")
+                {
+                    GameState.Instance.MagebladeShards = Mathf.Max(GameState.Instance.MagebladeShards, 2);
+                }
+                else if (BossId == "flame_boss_3")
+                {
+                    GameState.Instance.MagebladeShards = Mathf.Max(GameState.Instance.MagebladeShards, 3);
+                    GrimoireSystem.Instance?.SetQuest(QuestId.Q07_SnowyPeaks);
+                }
+                else if (BossId == "dwarven_king_4")
+                {
+                    GameState.Instance.MagebladeShards = Mathf.Max(GameState.Instance.MagebladeShards, 4);
+                    GrimoireSystem.Instance?.SetQuest(QuestId.Q09_ChambersOfPower);
+                }
             }
 
             Destroy(gameObject);

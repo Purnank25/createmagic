@@ -22,6 +22,7 @@ namespace Swordigo.Player
         [Header("Combat")]
         public float AttackCooldown = 0.28f;
         public float AttackRange = 2.35f;
+        public float FallLimitY = -28f;
 
         // Virtual Mobile Button Input State
         public float VirtualMoveX = 0f;
@@ -192,7 +193,7 @@ namespace Swordigo.Player
             }
 
             // Fall out-of-world safety respawn
-            if (transform.position.y < -18f)
+            if (transform.position.y < FallLimitY)
             {
                 GameState.Instance.TakeDamage(2);
                 TeleportTo(GameState.Instance.CheckpointPos);

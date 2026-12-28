@@ -48,10 +48,53 @@ namespace Swordigo.Player
             }
         }
 
+        private GameObject realHeroObj;
+        private int currentArmorTierLoaded = 1;
+
         private void BuildModel()
         {
             bodyRoot = new GameObject("BodyRoot").transform;
             bodyRoot.SetParent(transform, false);
+
+            // Try loading the EXACT Swordigo APK 3D Hero mesh ('hiro', 'hiro_plated', 'hiro_magicplated')!
+            int tier = GameState.Instance != null ? GameState.Instance.ArmorTier : 1;
+            string heroPod = tier >= 3 ? "hiro_magicplated" : (tier == 2 ? "hiro_plated" : "hiro");
+            currentArmorTierLoaded = tier;
+            realHeroObj = Swordigo.World.ExactApkSceneLoader.InstantiatePodModel(heroPod, bodyRoot);
+            if (realHeroObj != null)
+            {
+                realHeroObj.transform.localPosition = Vector3.zero;
+                realHeroObj.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+                realHeroObj.transform.localScale = Vector3.one;
+                // Keep dummy animation pivots so UpdateAnimation never throws null refs
+                head = new GameObject("Head").transform; head.SetParent(bodyRoot, false);
+                legL = new GameObject("LegL").transform; legL.SetParent(bodyRoot, false);
+                legR = new GameObject("LegR").transform; legR.SetParent(bodyRoot, false);
+                armL = new GameObject("ArmL").transform; armL.SetParent(bodyRoot, false);
+                armR = new GameObject("ArmR").transform; armR.SetParent(bodyRoot, false);
+                armR.localPosition = new Vector3(0.05f, 0.88f, 0.26f);
+
+                swordPivot = new GameObject("SwordPivot").transform;
+                swordPivot.SetParent(armR, false);
+                swordPivot.localPosition = new Vector3(0.04f, -0.34f, 0f);
+                var rHiltMat = ProceduralTextures.MakeLitMaterial(new Color(0.55f, 0.38f, 0.16f), null, 0.3f, 0.4f);
+                var rGuardMat = ProceduralTextures.MakeLitMaterial(new Color(0.88f, 0.72f, 0.22f), null, 0.5f, 0.6f);
+                var rBladeMat = ProceduralTextures.MakeEmissiveMaterial(new Color(0.85f, 0.90f, 0.95f), new Color(0.6f, 0.9f, 1f), 0.7f);
+                CreatePart(PrimitiveType.Cube, "Hilt", swordPivot, new Vector3(0f, 0.08f, 0f), new Vector3(0.08f, 0.22f, 0.08f), rHiltMat);
+                CreatePart(PrimitiveType.Cube, "Guard", swordPivot, new Vector3(0f, 0.20f, 0f), new Vector3(0.28f, 0.08f, 0.12f), rGuardMat);
+                var bMesh = CreatePart(PrimitiveType.Cube, "Blade", swordPivot, new Vector3(0f, 0.78f, 0f), new Vector3(0.12f, 1.12f, 0.04f), rBladeMat);
+                bladeRenderer = bMesh.GetComponent<Renderer>();
+
+                var arcGo2 = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                Destroy(arcGo2.GetComponent<Collider>());
+                arcGo2.transform.SetParent(transform, false);
+                arcGo2.transform.localPosition = new Vector3(0.95f, 0.88f, 0.1f);
+                arcGo2.transform.localScale = new Vector3(1.55f, 1.25f, 0.12f);
+                slashArcRenderer = arcGo2.GetComponent<Renderer>();
+                slashArcRenderer.material = ProceduralTextures.MakeEmissiveMaterial(new Color(0.85f, 0.98f, 1f, 0.6f), new Color(0.65f, 0.95f, 1f), 2.5f);
+                slashArcRenderer.enabled = false;
+                return;
+            }
 
             var skinMat = ProceduralTextures.MakeLitMaterial(new Color(0.96f, 0.80f, 0.66f), null, 0.1f);
             var hairMat = ProceduralTextures.MakeLitMaterial(new Color(0.08f, 0.24f, 0.82f), null, 0.2f);
@@ -133,6 +176,21 @@ namespace Swordigo.Player
             var armor = SwordigoDatabase.GetArmor(GameState.Instance.ArmorTier);
             var sword = SwordigoDatabase.GetSword(GameState.Instance.SwordTier);
 
+            if (realHeroObj != null)
+            {
+                if (GameState.Instance.ArmorTier != currentArmorTierLoaded)
+                {
+                    currentArmorTierLoaded = GameState.Instance.ArmorTier;
+                    string heroPod = currentArmorTierLoaded >= 3 ? "hiro_magicplated" : (currentArmorTierLoaded == 2 ? "hiro_plated" : "hiro");
+                    Destroy(realHeroObj);
+                    realHeroObj = Swordigo.World.ExactApkSceneLoader.InstantiatePodModel(heroPod, bodyRoot);
+                    if (realHeroObj != null)
+                    {
+                        realHeroObj.transform.localPosition = Vector3.zero;
+                        realHeroObj.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+                    }
+                }
+            }
             if (tunicRenderer != null) tunicRenderer.material.color = armor.TunicColor;
             if (trimRenderer != null) trimRenderer.material.color = armor.TrimColor;
 

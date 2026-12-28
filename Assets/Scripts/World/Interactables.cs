@@ -264,11 +264,17 @@ namespace Swordigo.World
         public string Dialogue;
         public bool IsShopkeeper = false;
         public bool GrantsShadowTrinket = false;
+        public Action OnInteractOverride;
 
         public static event Action OnShopRequested;
 
         public void Interact()
         {
+            if (OnInteractOverride != null)
+            {
+                OnInteractOverride.Invoke();
+                return;
+            }
             if (IsShopkeeper)
             {
                 OnShopRequested?.Invoke();

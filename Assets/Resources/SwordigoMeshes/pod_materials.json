@@ -1,0 +1,1008 @@
+{
+  "arch2": [
+    "graveyard256"
+  ],
+  "balloffire": [
+    "rockylava"
+  ],
+  "ballofgold": [
+    "ballofgold"
+  ],
+  "ballofsnow": [
+    "ballofsnow"
+  ],
+  "bank": [
+    "housetile_brownie",
+    "housewood_door",
+    "houseroof_blue"
+  ],
+  "bat": [
+    "bat_orange",
+    "bat_orange"
+  ],
+  "bat_attack": [
+    "bat_orange",
+    "bat_orange"
+  ],
+  "bat_black": [
+    "black128",
+    "black128"
+  ],
+  "bat_blue": [
+    "bat_blue",
+    "bat_blue"
+  ],
+  "bat_red": [
+    "bat_red",
+    "bat_red"
+  ],
+  "bed": [
+    "forest_trees",
+    "bed"
+  ],
+  "bed_hero": [
+    "forest_trees",
+    "bed",
+    "brightbluefabric",
+    "face"
+  ],
+  "bladeblob": [
+    "gray_subtle",
+    "metal",
+    "spike",
+    "metal"
+  ],
+  "board": [
+    "woodkeep_ground"
+  ],
+  "bomb": [
+    "bomb"
+  ],
+  "bookshelf": [
+    "forest_trees",
+    "books"
+  ],
+  "boss1_shadowform": [
+    "black128",
+    "beard"
+  ],
+  "boss1_woodform": [
+    "woodknight1",
+    "boss1_woodform",
+    "black128",
+    "brightred64"
+  ],
+  "box": [
+    "box"
+  ],
+  "box_metallic": [
+    "box_metallic"
+  ],
+  "brass_sword": [
+    "default",
+    "brasssword"
+  ],
+  "bush": [
+    "bush"
+  ],
+  "bush_cut": [
+    "bush"
+  ],
+  "bushmonster": [
+    "bush",
+    "black128",
+    "red128"
+  ],
+  "carniplant": [
+    "green",
+    "distortedred2",
+    "whitefabric",
+    "yellowground"
+  ],
+  "carpet1": [
+    "carpet1",
+    "purple64",
+    "purple64"
+  ],
+  "castle_lockdoor": [
+    "metal",
+    "housewood_door"
+  ],
+  "castledoor": [
+    "housetiles_gray"
+  ],
+  "cave": [
+    "fground1"
+  ],
+  "cavelurker": [
+    "cavelurker",
+    "black128"
+  ],
+  "chair1": [
+    "forest_trees"
+  ],
+  "char_evil": [
+    "black128",
+    "black128",
+    "black128",
+    "black128",
+    "black128",
+    "black128"
+  ],
+  "chest": [
+    "chest",
+    "chest",
+    "lock"
+  ],
+  "corrupted_skeleton": [
+    "black128",
+    "hiro_shoulderplate",
+    "hiro_shoulderplate"
+  ],
+  "corrupted_snowbug": [
+    "black128",
+    "black128",
+    "black128"
+  ],
+  "crack": [
+    "black128"
+  ],
+  "credits_joona": [
+    "credits_joona"
+  ],
+  "credits_touchfoo": [
+    "credits_touchfoo"
+  ],
+  "credits_tuomas": [
+    "credits_tuomas"
+  ],
+  "credits_ville": [
+    "credits_ville"
+  ],
+  "critter_konna_green": [
+    "critter_green",
+    "black128",
+    "eyetexture"
+  ],
+  "crypt": [
+    "crypt_tiles",
+    "graveyard"
+  ],
+  "dragonkin": [
+    "black128",
+    "black128",
+    "black128"
+  ],
+  "dragonkin_statue": [
+    "graveyard256"
+  ],
+  "dwarf_club": [
+    "wood128_2",
+    "gold128"
+  ],
+  "elemental_ice": [
+    "snowy_ice",
+    "snowy_snow",
+    "snowy_ice"
+  ],
+  "elevator1": [
+    "elevatormetal"
+  ],
+  "endboss": [
+    "black128",
+    "black128",
+    "black128"
+  ],
+  "fencetrap1": [
+    "iron",
+    "iron"
+  ],
+  "fire": [
+    "black128",
+    "orange128"
+  ],
+  "fire_firespray": [
+    "firegolem"
+  ],
+  "fire_stonepillairs": [
+    "fire_grass"
+  ],
+  "fire_stonepillairs2": [
+    "fire_grass"
+  ],
+  "fire_stonepillairs3": [
+    "fire_grass"
+  ],
+  "fire_stonepillairs4": [
+    "fire_grass"
+  ],
+  "firegolem": [
+    "firegolem",
+    "Lavamonsterbright"
+  ],
+  "florennum_house": [
+    "florennum_house",
+    "houseroof_blue",
+    "metal",
+    "metal"
+  ],
+  "florennum_house2": [
+    "florennum_house",
+    "houseroof_blue",
+    "metal"
+  ],
+  "florennum_house3": [
+    "florennum_house",
+    "metal",
+    "houseroof_blue"
+  ],
+  "fountain": [
+    "graveyard256"
+  ],
+  "gear1": [
+    "black"
+  ],
+  "ghostlord": [
+    "ghostlord"
+  ],
+  "golem_small": [
+    "golem",
+    "red128"
+  ],
+  "grabbable": [
+    "grabbable"
+  ],
+  "grass_tree1": [
+    "grove_treeleaves",
+    "wood128_2"
+  ],
+  "grasswalker": [
+    "lizardskin128",
+    "black128",
+    "eyetexture"
+  ],
+  "grasswalker_wasteland": [
+    "grasswalker_wasteland",
+    "black128",
+    "eyetexture"
+  ],
+  "great_cavelurker": [
+    "great_cavelurker",
+    "black128"
+  ],
+  "grove_gate": [
+    "grove_wood"
+  ],
+  "grove_hang1": [
+    "grove_treeleaves"
+  ],
+  "grove_hang2": [
+    "grove_treeleaves"
+  ],
+  "grove_hang3": [
+    "grove_treeleaves"
+  ],
+  "grove_hang4": [
+    "grove_treeleaves"
+  ],
+  "grove_hang5": [
+    "grove_treeleaves"
+  ],
+  "grove_house1": [
+    "grove_wood",
+    "grove_wood",
+    "grove_wood",
+    "grove_wood",
+    "grove_roof"
+  ],
+  "grove_platform1": [
+    "grove_wood"
+  ],
+  "grove_pole1": [
+    "grove_wood"
+  ],
+  "grove_pole2": [
+    "grove_wood"
+  ],
+  "grove_torch": [
+    "gray_subtle",
+    "grove_wood"
+  ],
+  "grove_tree1": [
+    "grove_treeleaves",
+    "grove_tree"
+  ],
+  "grove_tree2": [
+    "grove_treeleaves",
+    "grove_tree"
+  ],
+  "grove_tree3": [
+    "grove_treeleaves",
+    "grove_tree"
+  ],
+  "grover": [
+    "wood128_2",
+    "forest_trees",
+    "forest_trees"
+  ],
+  "grover_spikes": [
+    "forest_trees"
+  ],
+  "healthbottlebig": [
+    "healtbottle"
+  ],
+  "hiro": [
+    "brightbluefabric",
+    "face",
+    "char_beta2_legs",
+    "char_beta2",
+    "brown128"
+  ],
+  "hiro_magicplated": [
+    "brightbluefabric",
+    "face",
+    "char_magicplate_legs",
+    "char_magicplate_body",
+    "brown128",
+    "char_magicplate_shoulder"
+  ],
+  "hiro_plated": [
+    "brightbluefabric",
+    "face",
+    "char_beta2_plated_legs",
+    "char_beta2_plated",
+    "brown128",
+    "hiro_shoulderplate"
+  ],
+  "house": [
+    "housetiles",
+    "housetiles",
+    "fwood2",
+    "rooftiles"
+  ],
+  "house2": [
+    "housetiles",
+    "housetiles",
+    "fwood2",
+    "rooftiles"
+  ],
+  "house_door": [
+    "house_door",
+    "housewood_door"
+  ],
+  "house_door_open": [
+    "black128",
+    "housewood_door"
+  ],
+  "hugerock1": [
+    "stone"
+  ],
+  "iapCoin": [
+    "iapCoin__color"
+  ],
+  "iceboss": [
+    "icedwarf_armor",
+    "brightwhitefabric",
+    "black128"
+  ],
+  "iceboss_hammer": [
+    "wood128_2",
+    "gold128"
+  ],
+  "icedwarf": [
+    "icedwarf_armor",
+    "brightwhitefabric",
+    "black128",
+    "wood128_2",
+    "gold128"
+  ],
+  "iceplatform": [
+    "icicle"
+  ],
+  "icicle": [
+    "icicle"
+  ],
+  "icicles1": [
+    "snowy_snow"
+  ],
+  "icicles2": [
+    "snowy_snow"
+  ],
+  "ironfence": [
+    "iron"
+  ],
+  "item_firetrinket": [
+    "sshard_yellow",
+    "legendsword_guard"
+  ],
+  "item_icetrinket": [
+    "sshard_blue",
+    "legendsword_guard"
+  ],
+  "item_iselon_shard_1": [
+    "legendsword_blade"
+  ],
+  "item_iselon_shard_2": [
+    "brown128",
+    "legendsword_guard",
+    "legendsword_blade"
+  ],
+  "item_iselon_shard_3": [
+    "legendsword_guard",
+    "legendsword_blade"
+  ],
+  "item_iselon_shard_4": [
+    "legendsword_blade"
+  ],
+  "item_key_yellow": [
+    "sshard_yellow"
+  ],
+  "item_magicplate": [
+    "char_magicplate_body",
+    "char_magicplate_shoulder"
+  ],
+  "item_platearmor": [
+    "char_beta2_plated",
+    "hiro_shoulderplate"
+  ],
+  "item_shadowtrinket": [
+    "sshard_purple",
+    "legendsword_guard"
+  ],
+  "kilpikonna_red": [
+    "kilpikonna_red",
+    "black128"
+  ],
+  "kilpikonna_snowy": [
+    "kilpikonna_snowy",
+    "black128"
+  ],
+  "kilpikonna_wasteland": [
+    "kilpikonna_wasteland",
+    "black128"
+  ],
+  "knight": [
+    "default",
+    "default",
+    "default"
+  ],
+  "laavakonna": [
+    "laavakonna",
+    "black128",
+    "eyetexture"
+  ],
+  "laituri_strong": [
+    "boards2",
+    "default"
+  ],
+  "laituribridge": [
+    "boards2",
+    "boards2",
+    "boards2",
+    "default"
+  ],
+  "lavamonster": [
+    "Lavamonster"
+  ],
+  "lock_yellow": [
+    "lock_yellow"
+  ],
+  "lowergrove_tree1": [
+    "lowergrove_treeleaves",
+    "grove_tree"
+  ],
+  "manabottle": [
+    "manabottle"
+  ],
+  "manabottlebig": [
+    "manabottle"
+  ],
+  "menu_back": [
+    "menu_back"
+  ],
+  "node_dimensional_off": [
+    "club",
+    "purple256"
+  ],
+  "node_dimensional_on": [
+    "sshard_red"
+  ],
+  "node_off": [
+    "club",
+    "blue256"
+  ],
+  "node_on": [
+    "sshard_blue"
+  ],
+  "node_white_off": [
+    "club",
+    "brightwhitefabric"
+  ],
+  "node_white_on": [
+    "sshard_yellow"
+  ],
+  "npc_dwarf1": [
+    "dwarfbody",
+    "maleface2",
+    "metal128",
+    "wood128_2",
+    "beard"
+  ],
+  "npc_elder": [
+    "maledress1",
+    "beard",
+    "npc_face_oldman",
+    "brown128"
+  ],
+  "npc_elf1": [
+    "npc_female_elf1",
+    "lowergrove_grass",
+    "female1_face",
+    "lowergrove_grass",
+    "female1_face"
+  ],
+  "npc_healer": [
+    "npc_healer",
+    "black128",
+    "female1_face",
+    "female1_face"
+  ],
+  "npc_king": [
+    "npc_king",
+    "beard",
+    "npc_face_oldman",
+    "brown128",
+    "npc_king_crown",
+    "npc_king_cape"
+  ],
+  "npc_male1": [
+    "npc_male1",
+    "brown128",
+    "npc_face_male1"
+  ],
+  "npc_male2": [
+    "npc_male2",
+    "brown128",
+    "npc_face_male1"
+  ],
+  "npc_male3": [
+    "npc_male3",
+    "brightredfabric",
+    "npc_face_male1"
+  ],
+  "npc_oldman1": [
+    "oldmandress",
+    "beard",
+    "npc_face_oldman",
+    "brown128"
+  ],
+  "npc_shopkeeper": [
+    "npc_shopkeeper",
+    "brown128",
+    "npc_face_oldman",
+    "brown128",
+    "brown128"
+  ],
+  "nugget_health": [
+    "nugget_health"
+  ],
+  "nugget_mana": [
+    "nugget_mana"
+  ],
+  "oldman_ghost": [
+    "white128",
+    "beard",
+    "oldman_face_ghost",
+    "white128"
+  ],
+  "piikkikonna_green": [
+    "piikkikonna_green",
+    "black128",
+    "eyetexture"
+  ],
+  "piikkikonna_spike": [
+    "spike"
+  ],
+  "piikkipuska": [
+    "piikkikonna_green",
+    "bush",
+    "eyetexture",
+    "bush"
+  ],
+  "pillair1": [
+    "housetiles_gray"
+  ],
+  "platformwood0": [
+    "housewood_door",
+    "housewood_door"
+  ],
+  "platformwood1": [
+    "housewood_door",
+    "housewood_door"
+  ],
+  "platformwood2": [
+    "housewood_door",
+    "boards2",
+    "housewood_door",
+    "housewood_door"
+  ],
+  "platformwood3": [
+    "housewood_door",
+    "boards2",
+    "housewood_door",
+    "housewood_door"
+  ],
+  "platformwood6": [
+    "housewood_door",
+    "boards2",
+    "housewood_door",
+    "housewood_door"
+  ],
+  "pole1": [
+    "wood1"
+  ],
+  "pole2": [
+    "wood1"
+  ],
+  "portal": [
+    "graveyard256",
+    "grass_yellow"
+  ],
+  "pot": [
+    "pottery2"
+  ],
+  "pottery1": [
+    "pottery128"
+  ],
+  "pottery2": [
+    "pottery128"
+  ],
+  "powershard": [
+    "sshard_yellow",
+    "sshard_yellow",
+    "sshard_blue"
+  ],
+  "pressureplate": [
+    "gray_subtle"
+  ],
+  "pressureplate_frame": [
+    "elevatormetal"
+  ],
+  "prop_axe": [
+    "boards2",
+    "metal128"
+  ],
+  "rock1": [
+    "stone"
+  ],
+  "rock2": [
+    "stone"
+  ],
+  "shadowblob": [
+    "black128"
+  ],
+  "shop": [
+    "housetile_brownie",
+    "housewood_door",
+    "gold128",
+    "houseroof_blue",
+    "housewood_door"
+  ],
+  "shop_pedastal": [
+    "housetile_brownie"
+  ],
+  "sign_dimensional": [
+    "graveyard256"
+  ],
+  "signpost": [
+    "signpost"
+  ],
+  "signpost_blank": [
+    "signpost_blank"
+  ],
+  "signpost_left": [
+    "signpost_left"
+  ],
+  "signpost_right": [
+    "signpost_right"
+  ],
+  "skelly": [
+    "skeleton"
+  ],
+  "skelly_sword": [
+    "copper128",
+    "wood128"
+  ],
+  "skellyberserker": [
+    "skeleton",
+    "hiro_shoulderplate",
+    "hiro_shoulderplate"
+  ],
+  "smallrock1": [
+    "stone"
+  ],
+  "snart": [
+    "snort"
+  ],
+  "snart_projectile": [
+    "snart_projectile"
+  ],
+  "snort": [
+    "snort"
+  ],
+  "snort_corrupt": [
+    "snort_corrupt",
+    "black128"
+  ],
+  "snowbug": [
+    "snowbug_body",
+    "snowbug_wings",
+    "snowbug_wings"
+  ],
+  "snowy_arch": [
+    "dreamystone"
+  ],
+  "snowy_projectile": [
+    "icicle"
+  ],
+  "snowy_tree1": [
+    "snowy_tree",
+    "snowy_treetrunk"
+  ],
+  "spikeball": [
+    "spike",
+    "black128",
+    "orange128"
+  ],
+  "spikeball_green": [
+    "spike2",
+    "black128",
+    "orange128"
+  ],
+  "spikes": [
+    "spike",
+    "default",
+    "spike",
+    "spike"
+  ],
+  "spikey": [
+    "default",
+    "brightwhitefabric",
+    "spikey"
+  ],
+  "spikey_spikes": [
+    "spike",
+    "spike"
+  ],
+  "sprit": [
+    "lizardskin128",
+    "default",
+    "lizardskin128"
+  ],
+  "sshard_blue": [
+    "sshard_blue"
+  ],
+  "sshard_red": [
+    "sshard_red"
+  ],
+  "sshard_yellow": [
+    "sshard_yellow"
+  ],
+  "statue_knight": [
+    "graveyard256",
+    "graveyard256",
+    "graveyard256"
+  ],
+  "statue_shieldknight": [
+    "graveyard256"
+  ],
+  "statue_woodknight": [
+    "graveyard256"
+  ],
+  "stoneblock": [
+    "graveyard256"
+  ],
+  "stoneblock_white": [
+    "dreamystone"
+  ],
+  "stonepillair": [
+    "graveyard256"
+  ],
+  "stonepillair_white": [
+    "dreamystone"
+  ],
+  "stoneplatform": [
+    "graveyard256"
+  ],
+  "stoneplatform_white": [
+    "dreamystone"
+  ],
+  "swingingaxe": [
+    "metal",
+    "woodkeep_ground"
+  ],
+  "table1": [
+    "forest_trees"
+  ],
+  "temma": [
+    "beast",
+    "beast"
+  ],
+  "theend": [
+    "theend"
+  ],
+  "torch": [
+    "torchwood"
+  ],
+  "torchholder": [
+    "elevatormetal"
+  ],
+  "tower_nodoor": [
+    "housetiles_gray"
+  ],
+  "town_house1": [
+    "housetile_brownie",
+    "houseroof_blue",
+    "housewood_door"
+  ],
+  "town_house3": [
+    "housetile_brownie",
+    "housewood_door",
+    "houseroof_blue"
+  ],
+  "tree1": [
+    "default"
+  ],
+  "treek": [
+    "wood128",
+    "bush2",
+    "bush2"
+  ],
+  "treek2": [
+    "wood128",
+    "bush2",
+    "bush2",
+    "bush2"
+  ],
+  "treewall1": [
+    "forest_trees"
+  ],
+  "treewall2": [
+    "forest_trees"
+  ],
+  "varibandit_brown": [
+    "black128",
+    "varibandit_brown"
+  ],
+  "varibandit_dagger": [
+    "brown128",
+    "metallic_grey128"
+  ],
+  "varibandit_dark": [
+    "black128",
+    "varibandit_dark"
+  ],
+  "variknight_shield": [
+    "variknight_shield_head",
+    "black128",
+    "variknight_shield_hand",
+    "variknight_shield_head"
+  ],
+  "variknight_shield_florennum": [
+    "variknight_head_default",
+    "black128",
+    "variknight_hand_default",
+    "variknight_head_default"
+  ],
+  "variknight_sword": [
+    "brown128",
+    "metallic_grey128"
+  ],
+  "varimage_green": [
+    "varimage_green",
+    "black128"
+  ],
+  "varimage_red": [
+    "varimage_red",
+    "black128"
+  ],
+  "wall": [
+    "wallpaper1"
+  ],
+  "wall_window": [
+    "wallpaper1",
+    "woodkeep_ground"
+  ],
+  "wasteland_house1": [
+    "florennum_house",
+    "houseroof_orange",
+    "houseroof_orange"
+  ],
+  "wasteland_house2": [
+    "florennum_house",
+    "florennum_house",
+    "houseroof_orange",
+    "woodknight1"
+  ],
+  "wasteland_ruin1": [
+    "woodknight1",
+    "florennum_house"
+  ],
+  "wasteland_ruin2": [
+    "woodknight1",
+    "florennum_house"
+  ],
+  "wasteland_tree1": [
+    "wasteland_tree"
+  ],
+  "wasteland_tree2": [
+    "wasteland_tree",
+    "grass_yellow"
+  ],
+  "wasteland_tree3": [
+    "wasteland_tree",
+    "grass_yellow"
+  ],
+  "weapon_broadsword": [
+    "grove_wood",
+    "broadsword_blade"
+  ],
+  "weapon_club": [
+    "club"
+  ],
+  "weapon_ironsword": [
+    "grove_wood",
+    "brasssword"
+  ],
+  "weapon_legendsword": [
+    "legendsword_blade",
+    "legendsword_blade",
+    "legendsword_guard"
+  ],
+  "weapon_magicsword": [
+    "magicsword_blade",
+    "grove_wood"
+  ],
+  "weaponrack": [
+    "woodknight1"
+  ],
+  "web_trampoline": [
+    "sshard_blue"
+  ],
+  "wheel1": [
+    "housewood_door",
+    "wood256",
+    "metallic_grey128"
+  ],
+  "woodblock": [
+    "woodknight1",
+    "boss1_woodform",
+    "brightred64"
+  ],
+  "woodendoor": [
+    "house_door"
+  ],
+  "woodendoor_frame": [
+    "housewood_door"
+  ],
+  "woodenfence1_strong": [
+    "boards2",
+    "default"
+  ],
+  "woodknight": [
+    "woodknight2",
+    "woodknight1",
+    "spike"
+  ],
+  "woodknight_mace": [
+    "woodknight2",
+    "woodknight1",
+    "spike"
+  ],
+  "woodpole": [
+    "wood256"
+  ],
+  "xp_sack": [
+    "xp_sack"
+  ]
+}

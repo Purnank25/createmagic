@@ -1,0 +1,2472 @@
+{
+  "sourceApk": "swordigo-mod_1.4.13-an1.com.apk",
+  "totalScenes": 112,
+  "totalLinks": 237,
+  "startScene": "town_part1",
+  "rooms": [
+    {
+      "id": "beyond_graveyard",
+      "name": "Beyond Graveyard",
+      "biome": "Graveyard",
+      "portals": [
+        "thecave_crypt2"
+      ],
+      "neighbors": [
+        "thecave_crypt2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "skeleton_lord"
+      ],
+      "mapX": 35.0,
+      "mapY": -2.2,
+      "platforms": []
+    },
+    {
+      "id": "fire_part1",
+      "name": "Fire Part1",
+      "biome": "Volcanic",
+      "portals": [
+        "fire_part2",
+        "thecave_part24"
+      ],
+      "neighbors": [
+        "fire_part2",
+        "thecave_part24"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 31.0,
+      "mapY": -5.79,
+      "platforms": []
+    },
+    {
+      "id": "fire_part2",
+      "name": "Fire Part2",
+      "biome": "Volcanic",
+      "portals": [
+        "fire_part1",
+        "fire_part3"
+      ],
+      "neighbors": [
+        "fire_part1",
+        "fire_part3"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 32.0,
+      "mapY": -4.29,
+      "platforms": []
+    },
+    {
+      "id": "fire_part3",
+      "name": "Fire Part3",
+      "biome": "Volcanic",
+      "portals": [
+        "fire_part2",
+        "fire_part31",
+        "fire_part4"
+      ],
+      "neighbors": [
+        "fire_part2",
+        "fire_part31",
+        "fire_part4"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 33.0,
+      "mapY": -3.55,
+      "platforms": []
+    },
+    {
+      "id": "fire_part31",
+      "name": "Fire Part31",
+      "biome": "Volcanic",
+      "portals": [
+        "fire_part3",
+        "fire_part4"
+      ],
+      "neighbors": [
+        "fire_part3",
+        "fire_part4"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "masterghost"
+      ],
+      "enemies": [
+        "shadowblob_fire_little"
+      ],
+      "mapX": 34.0,
+      "mapY": -3.17,
+      "platforms": []
+    },
+    {
+      "id": "fire_part4",
+      "name": "Fire Part4",
+      "biome": "Volcanic",
+      "portals": [
+        "fire_part3",
+        "fire_part31",
+        "fire_part5"
+      ],
+      "neighbors": [
+        "fire_part3",
+        "fire_part31",
+        "fire_part5"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "firebeetle",
+        "shadowblob_fire_little"
+      ],
+      "mapX": 33.0,
+      "mapY": -2.8,
+      "platforms": []
+    },
+    {
+      "id": "fire_part5",
+      "name": "Fire Part5",
+      "biome": "Volcanic",
+      "portals": [
+        "fire_part4",
+        "fire_partBoss"
+      ],
+      "neighbors": [
+        "fire_part4",
+        "fire_partBoss"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "firebat_follow"
+      ],
+      "mapX": 32.0,
+      "mapY": -3.55,
+      "platforms": []
+    },
+    {
+      "id": "fire_partBoss",
+      "name": "Fire Partboss",
+      "biome": "Volcanic",
+      "portals": [
+        "fire_part5",
+        "thecave_part24"
+      ],
+      "neighbors": [
+        "fire_part5",
+        "thecave_part24"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "masterghost"
+      ],
+      "enemies": [
+        "boss_dead"
+      ],
+      "mapX": 31.0,
+      "mapY": -5.04,
+      "platforms": []
+    },
+    {
+      "id": "florennum_cave1",
+      "name": "Florennum Cave1",
+      "biome": "City",
+      "portals": [
+        "florennum_part1",
+        "grass_house"
+      ],
+      "neighbors": [
+        "florennum_part1",
+        "grass_house"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "shadowblob_fire_little"
+      ],
+      "mapX": 17.0,
+      "mapY": 1.37,
+      "platforms": []
+    },
+    {
+      "id": "florennum_healerhouse",
+      "name": "Florennum Healerhouse",
+      "biome": "City",
+      "portals": [
+        "florennum_part1"
+      ],
+      "neighbors": [
+        "florennum_part1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_healer",
+        "shop_torch"
+      ],
+      "enemies": [],
+      "mapX": 19.0,
+      "mapY": 0.25,
+      "platforms": []
+    },
+    {
+      "id": "florennum_jail_boss",
+      "name": "Florennum Jail Boss",
+      "biome": "Dungeon",
+      "portals": [
+        "florennum_jail_part1",
+        "florennum_jail_part2"
+      ],
+      "neighbors": [
+        "florennum_jail_part1",
+        "florennum_jail_part2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "boss_dead",
+        "florennum_boss"
+      ],
+      "mapX": 20.0,
+      "mapY": 2.65,
+      "platforms": []
+    },
+    {
+      "id": "florennum_jail_part1",
+      "name": "Florennum Jail Part1",
+      "biome": "Dungeon",
+      "portals": [
+        "florennum_jail_part2",
+        "florennum_part1",
+        "florennum_tower2"
+      ],
+      "neighbors": [
+        "florennum_jail_boss",
+        "florennum_jail_part2",
+        "florennum_part1",
+        "florennum_tower2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "king"
+      ],
+      "enemies": [
+        "bat_strike",
+        "firebat",
+        "golden_knight",
+        "knight_florennum",
+        "shadowblob_fire_little"
+      ],
+      "mapX": 19.0,
+      "mapY": 4.14,
+      "platforms": []
+    },
+    {
+      "id": "florennum_jail_part2",
+      "name": "Florennum Jail Part2",
+      "biome": "Dungeon",
+      "portals": [
+        "florennum_jail_boss",
+        "florennum_jail_part1"
+      ],
+      "neighbors": [
+        "florennum_jail_boss",
+        "florennum_jail_part1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "knight_florennum"
+      ],
+      "mapX": 20.0,
+      "mapY": 3.39,
+      "platforms": []
+    },
+    {
+      "id": "florennum_part1",
+      "name": "Florennum Part1",
+      "biome": "City",
+      "portals": [
+        "florennum_cave1",
+        "florennum_healerhouse",
+        "florennum_shop",
+        "florennum_tower1",
+        "grass_part3"
+      ],
+      "neighbors": [
+        "florennum_cave1",
+        "florennum_healerhouse",
+        "florennum_jail_part1",
+        "florennum_shop",
+        "florennum_tower1",
+        "florennum_tower2",
+        "grass_part3"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 18.0,
+      "mapY": 1.37,
+      "platforms": []
+    },
+    {
+      "id": "florennum_shop",
+      "name": "Florennum Shop",
+      "biome": "City",
+      "portals": [
+        "florennum_part1"
+      ],
+      "neighbors": [
+        "florennum_part1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_shopkeeper",
+        "shop_item",
+        "shop_torch"
+      ],
+      "enemies": [],
+      "mapX": 19.0,
+      "mapY": 1.0,
+      "platforms": []
+    },
+    {
+      "id": "florennum_tower1",
+      "name": "Florennum Tower1",
+      "biome": "City",
+      "portals": [
+        "florennum_part1",
+        "florennum_towertop"
+      ],
+      "neighbors": [
+        "florennum_part1",
+        "florennum_towertop"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 19.0,
+      "mapY": 1.75,
+      "platforms": []
+    },
+    {
+      "id": "florennum_tower2",
+      "name": "Florennum Tower2",
+      "biome": "City",
+      "portals": [
+        "florennum_jail_part1",
+        "florennum_part1",
+        "florennum_towertop"
+      ],
+      "neighbors": [
+        "florennum_jail_part1",
+        "florennum_part1",
+        "florennum_towertop"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "shadowblob_fire_little",
+        "varimage"
+      ],
+      "mapX": 19.0,
+      "mapY": 2.5,
+      "platforms": []
+    },
+    {
+      "id": "florennum_towertop",
+      "name": "Florennum Towertop",
+      "biome": "City",
+      "portals": [
+        "florennum_tower1",
+        "florennum_tower2"
+      ],
+      "neighbors": [
+        "florennum_tower1",
+        "florennum_tower2"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "shadowblob_little",
+        "varimage"
+      ],
+      "mapX": 20.0,
+      "mapY": 1.0,
+      "platforms": []
+    },
+    {
+      "id": "florennum_wall1",
+      "name": "Florennum Wall1",
+      "biome": "City",
+      "portals": [
+        "grass_part2"
+      ],
+      "neighbors": [
+        "grass_part2"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "bat_blue_strike",
+        "golden_knight",
+        "shadowblob_fire_little"
+      ],
+      "mapX": 16.0,
+      "mapY": 1.75,
+      "platforms": []
+    },
+    {
+      "id": "forest_cave0",
+      "name": "Forest Cave0",
+      "biome": "Evernight",
+      "portals": [
+        "forest_cave1",
+        "forest_part1",
+        "plains_part4"
+      ],
+      "neighbors": [
+        "forest_cave1",
+        "forest_part1",
+        "plains_part4"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "bat",
+        "shadowblob_fire_little"
+      ],
+      "mapX": 5.0,
+      "mapY": -1.17,
+      "platforms": []
+    },
+    {
+      "id": "forest_cave1",
+      "name": "Forest Cave1",
+      "biome": "Evernight",
+      "portals": [
+        "forest_cave0"
+      ],
+      "neighbors": [
+        "forest_cave0"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "bat"
+      ],
+      "mapX": 6.0,
+      "mapY": -1.17,
+      "platforms": []
+    },
+    {
+      "id": "forest_cave2",
+      "name": "Forest Cave2",
+      "biome": "Evernight",
+      "portals": [
+        "forest_part1",
+        "forest_part2"
+      ],
+      "neighbors": [
+        "forest_part1",
+        "forest_part2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 7.0,
+      "mapY": -0.8,
+      "platforms": []
+    },
+    {
+      "id": "forest_cave3",
+      "name": "Forest Cave3",
+      "biome": "Evernight",
+      "portals": [
+        "forest_part2",
+        "grove_part1"
+      ],
+      "neighbors": [
+        "forest_part2",
+        "grove_part1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 9.0,
+      "mapY": -1.17,
+      "platforms": []
+    },
+    {
+      "id": "forest_cave4",
+      "name": "Forest Cave4",
+      "biome": "Evernight",
+      "portals": [
+        "grove_part1",
+        "grove_part2"
+      ],
+      "neighbors": [
+        "grove_part1",
+        "grove_part2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 11.0,
+      "mapY": -0.8,
+      "platforms": []
+    },
+    {
+      "id": "forest_cave5",
+      "name": "Forest Cave5",
+      "biome": "Evernight",
+      "portals": [
+        "grass_part1",
+        "grove_part2"
+      ],
+      "neighbors": [
+        "grass_part1",
+        "grove_part2"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 13.0,
+      "mapY": -0.8,
+      "platforms": []
+    },
+    {
+      "id": "forest_part1",
+      "name": "Forest Part1",
+      "biome": "Evernight",
+      "portals": [
+        "forest_cave0",
+        "forest_cave2"
+      ],
+      "neighbors": [
+        "forest_cave0",
+        "forest_cave2"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 6.0,
+      "mapY": -0.43,
+      "platforms": []
+    },
+    {
+      "id": "forest_part2",
+      "name": "Forest Part2",
+      "biome": "Evernight",
+      "portals": [
+        "forest_cave2",
+        "forest_cave3",
+        "grove_sacred"
+      ],
+      "neighbors": [
+        "forest_cave2",
+        "forest_cave3",
+        "grove_sacred"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "Stag Beetle"
+      ],
+      "mapX": 8.0,
+      "mapY": -0.8,
+      "platforms": []
+    },
+    {
+      "id": "grass_house",
+      "name": "Grass House",
+      "biome": "Grasslands",
+      "portals": [
+        "florennum_cave1",
+        "grass_part2"
+      ],
+      "neighbors": [
+        "florennum_cave1",
+        "grass_part2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 16.0,
+      "mapY": 0.3,
+      "platforms": []
+    },
+    {
+      "id": "grass_part1",
+      "name": "Grass Part1",
+      "biome": "Grasslands",
+      "portals": [
+        "forest_cave5",
+        "grass_part2"
+      ],
+      "neighbors": [
+        "forest_cave5",
+        "grass_part2"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "Stag Beetle",
+        "bat_blue_strike"
+      ],
+      "mapX": 14.0,
+      "mapY": 1.05,
+      "platforms": []
+    },
+    {
+      "id": "grass_part2",
+      "name": "Grass Part2",
+      "biome": "Grasslands",
+      "portals": [
+        "florennum_wall1",
+        "grass_house",
+        "grass_part1"
+      ],
+      "neighbors": [
+        "florennum_wall1",
+        "grass_house",
+        "grass_part1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 15.0,
+      "mapY": 0.67,
+      "platforms": []
+    },
+    {
+      "id": "grass_part3",
+      "name": "Grass Part3",
+      "biome": "Grasslands",
+      "portals": [
+        "florennum_part1",
+        "wasteland_part1"
+      ],
+      "neighbors": [
+        "florennum_part1",
+        "wasteland_part1"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "firebat"
+      ],
+      "mapX": 19.0,
+      "mapY": -1.19,
+      "platforms": []
+    },
+    {
+      "id": "grove_crypt1",
+      "name": "Grove Crypt1",
+      "biome": "Graveyard",
+      "portals": [
+        "grove_graveyard"
+      ],
+      "neighbors": [
+        "grove_graveyard"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 14.0,
+      "mapY": -2.2,
+      "platforms": []
+    },
+    {
+      "id": "grove_graveyard",
+      "name": "Grove Graveyard",
+      "biome": "Graveyard",
+      "portals": [
+        "grove_crypt1",
+        "grove_part2"
+      ],
+      "neighbors": [
+        "grove_crypt1",
+        "grove_part2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "bat_strike",
+        "skeleton_sword"
+      ],
+      "mapX": 13.0,
+      "mapY": -2.95,
+      "platforms": []
+    },
+    {
+      "id": "grove_part1",
+      "name": "Grove Part1",
+      "biome": "Evernight",
+      "portals": [
+        "forest_cave3",
+        "forest_cave4"
+      ],
+      "neighbors": [
+        "forest_cave3",
+        "forest_cave4"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "firebat",
+        "shadowblob_fire_little"
+      ],
+      "mapX": 10.0,
+      "mapY": -0.8,
+      "platforms": []
+    },
+    {
+      "id": "grove_part2",
+      "name": "Grove Part2",
+      "biome": "Evernight",
+      "portals": [
+        "forest_cave4",
+        "forest_cave5",
+        "grove_graveyard",
+        "lowergrove_part1"
+      ],
+      "neighbors": [
+        "forest_cave4",
+        "forest_cave5",
+        "grove_graveyard",
+        "lowergrove_part1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 12.0,
+      "mapY": -0.8,
+      "platforms": []
+    },
+    {
+      "id": "grove_sacred",
+      "name": "Grove Sacred",
+      "biome": "Evernight",
+      "portals": [
+        "forest_part2"
+      ],
+      "neighbors": [
+        "forest_part2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 9.0,
+      "mapY": -0.43,
+      "platforms": []
+    },
+    {
+      "id": "icecastle_part1",
+      "name": "Icecastle Part1",
+      "biome": "Ice",
+      "portals": [
+        "icecastle_part11",
+        "icecastle_part2",
+        "snowy_part4"
+      ],
+      "neighbors": [
+        "icecastle_part11",
+        "icecastle_part2",
+        "snowy_part4"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 30.0,
+      "mapY": 4.62,
+      "platforms": []
+    },
+    {
+      "id": "icecastle_part11",
+      "name": "Icecastle Part11",
+      "biome": "Ice",
+      "portals": [
+        "icecastle_part1"
+      ],
+      "neighbors": [
+        "icecastle_part1"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 31.0,
+      "mapY": 5.0,
+      "platforms": []
+    },
+    {
+      "id": "icecastle_part2",
+      "name": "Icecastle Part2",
+      "biome": "Ice",
+      "portals": [
+        "icecastle_part1",
+        "icecastle_part3"
+      ],
+      "neighbors": [
+        "icecastle_part1",
+        "icecastle_part3"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "skeleton_mage_frost",
+        "snowbat"
+      ],
+      "mapX": 31.0,
+      "mapY": 5.74,
+      "platforms": []
+    },
+    {
+      "id": "icecastle_part3",
+      "name": "Icecastle Part3",
+      "biome": "Ice",
+      "portals": [
+        "icecastle_part2",
+        "icecastle_part4"
+      ],
+      "neighbors": [
+        "icecastle_part2",
+        "icecastle_part4"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 32.0,
+      "mapY": 4.25,
+      "platforms": []
+    },
+    {
+      "id": "icecastle_part4",
+      "name": "Icecastle Part4",
+      "biome": "Ice",
+      "portals": [
+        "icecastle_part3",
+        "icecastle_part5",
+        "icecastle_partBoss"
+      ],
+      "neighbors": [
+        "icecastle_part3",
+        "icecastle_part5",
+        "icecastle_partBoss"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 31.0,
+      "mapY": 6.49,
+      "platforms": []
+    },
+    {
+      "id": "icecastle_part5",
+      "name": "Icecastle Part5",
+      "biome": "Ice",
+      "portals": [
+        "icecastle_part4"
+      ],
+      "neighbors": [
+        "icecastle_part4"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "masterghost"
+      ],
+      "enemies": [],
+      "mapX": 32.0,
+      "mapY": 5.0,
+      "platforms": []
+    },
+    {
+      "id": "icecastle_partBoss",
+      "name": "Icecastle Partboss",
+      "biome": "Ice",
+      "portals": [
+        "icecastle_part4",
+        "snowy_part4"
+      ],
+      "neighbors": [
+        "icecastle_part4",
+        "snowy_part4"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "masterghost"
+      ],
+      "enemies": [
+        "boss_dead"
+      ],
+      "mapX": 30.0,
+      "mapY": 5.37,
+      "platforms": []
+    },
+    {
+      "id": "lowergrove_part1",
+      "name": "Lowergrove Part1",
+      "biome": "Evernight",
+      "portals": [
+        "grove_part2",
+        "worldsend_part1"
+      ],
+      "neighbors": [
+        "grove_part2",
+        "worldsend_part1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "firebat"
+      ],
+      "mapX": 13.0,
+      "mapY": -0.05,
+      "platforms": []
+    },
+    {
+      "id": "plains_cave0",
+      "name": "Plains Cave0",
+      "biome": "Grasslands",
+      "portals": [
+        "plains_part3"
+      ],
+      "neighbors": [
+        "plains_part3"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "bat"
+      ],
+      "mapX": 4.0,
+      "mapY": -0.82,
+      "platforms": []
+    },
+    {
+      "id": "plains_caveFirst",
+      "name": "Plains Cavefirst",
+      "biome": "Grasslands",
+      "portals": [
+        "plains_part1"
+      ],
+      "neighbors": [
+        "plains_part1"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 2.0,
+      "mapY": -0.07,
+      "platforms": []
+    },
+    {
+      "id": "plains_house1",
+      "name": "Plains House1",
+      "biome": "Grasslands",
+      "portals": [
+        "plains_part2"
+      ],
+      "neighbors": [
+        "plains_part2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_male1_standing"
+      ],
+      "enemies": [],
+      "mapX": 3.0,
+      "mapY": -0.82,
+      "platforms": []
+    },
+    {
+      "id": "plains_part1",
+      "name": "Plains Part1",
+      "biome": "Grasslands",
+      "portals": [
+        "plains_caveFirst",
+        "plains_part2",
+        "town_part1"
+      ],
+      "neighbors": [
+        "plains_caveFirst",
+        "plains_part2",
+        "town_part1"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 1.0,
+      "mapY": 2.54,
+      "platforms": []
+    },
+    {
+      "id": "plains_part2",
+      "name": "Plains Part2",
+      "biome": "Grasslands",
+      "portals": [
+        "plains_house1",
+        "plains_part1",
+        "plains_part3",
+        "plains_tower1"
+      ],
+      "neighbors": [
+        "plains_house1",
+        "plains_part1",
+        "plains_part3",
+        "plains_tower1"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "Stag Beetle"
+      ],
+      "mapX": 2.0,
+      "mapY": 0.67,
+      "platforms": []
+    },
+    {
+      "id": "plains_part3",
+      "name": "Plains Part3",
+      "biome": "Grasslands",
+      "portals": [
+        "plains_cave0",
+        "plains_part2",
+        "plains_part4"
+      ],
+      "neighbors": [
+        "plains_cave0",
+        "plains_part2",
+        "plains_part4"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "Stag Beetle"
+      ],
+      "mapX": 3.0,
+      "mapY": -0.07,
+      "platforms": []
+    },
+    {
+      "id": "plains_part4",
+      "name": "Plains Part4",
+      "biome": "Grasslands",
+      "portals": [
+        "forest_cave0",
+        "plains_part3",
+        "plains_woodkeep_entrance"
+      ],
+      "neighbors": [
+        "forest_cave0",
+        "plains_part3",
+        "plains_woodkeep_entrance"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "Stag Beetle",
+        "shadowblob_little"
+      ],
+      "mapX": 4.0,
+      "mapY": -0.07,
+      "platforms": []
+    },
+    {
+      "id": "plains_tower1",
+      "name": "Plains Tower1",
+      "biome": "Grasslands",
+      "portals": [
+        "plains_part2"
+      ],
+      "neighbors": [
+        "plains_part2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "bat"
+      ],
+      "mapX": 3.0,
+      "mapY": 0.67,
+      "platforms": []
+    },
+    {
+      "id": "plains_woodkeep",
+      "name": "Plains Woodkeep",
+      "biome": "Keep",
+      "portals": [
+        "plains_woodkeep2",
+        "plains_woodkeep_entrance"
+      ],
+      "neighbors": [
+        "plains_woodkeep2",
+        "plains_woodkeep_entrance"
+      ],
+      "chestCount": 3,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "bat",
+        "bat_strike",
+        "variknight_weapon_sword"
+      ],
+      "mapX": 4.0,
+      "mapY": 2.77,
+      "platforms": []
+    },
+    {
+      "id": "plains_woodkeep2",
+      "name": "Plains Woodkeep2",
+      "biome": "Keep",
+      "portals": [
+        "plains_woodkeep",
+        "plains_woodkeep3",
+        "plains_woodkeep_cellar"
+      ],
+      "neighbors": [
+        "plains_woodkeep",
+        "plains_woodkeep3",
+        "plains_woodkeep_cellar"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "firebat",
+        "tainted_knight"
+      ],
+      "mapX": 3.0,
+      "mapY": 3.52,
+      "platforms": []
+    },
+    {
+      "id": "plains_woodkeep3",
+      "name": "Plains Woodkeep3",
+      "biome": "Keep",
+      "portals": [
+        "plains_woodkeep2",
+        "town_elderhouse"
+      ],
+      "neighbors": [
+        "plains_woodkeep2",
+        "town_elderhouse"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "bat"
+      ],
+      "mapX": 2.0,
+      "mapY": 3.52,
+      "platforms": []
+    },
+    {
+      "id": "plains_woodkeep_cellar",
+      "name": "Plains Woodkeep Cellar",
+      "biome": "Keep",
+      "portals": [
+        "plains_woodkeep2"
+      ],
+      "neighbors": [
+        "plains_woodkeep2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "masterghost"
+      ],
+      "enemies": [],
+      "mapX": 4.0,
+      "mapY": 3.52,
+      "platforms": []
+    },
+    {
+      "id": "plains_woodkeep_entrance",
+      "name": "Plains Woodkeep Entrance",
+      "biome": "Keep",
+      "portals": [
+        "plains_part4",
+        "plains_woodkeep"
+      ],
+      "neighbors": [
+        "plains_part4",
+        "plains_woodkeep"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 5.0,
+      "mapY": 2.77,
+      "platforms": []
+    },
+    {
+      "id": "snowy_cave1",
+      "name": "Snowy Cave1",
+      "biome": "Ice",
+      "portals": [
+        "snowy_part1"
+      ],
+      "neighbors": [
+        "snowy_part1"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 27.0,
+      "mapY": 3.5,
+      "platforms": []
+    },
+    {
+      "id": "snowy_cave2",
+      "name": "Snowy Cave2",
+      "biome": "Ice",
+      "portals": [
+        "snowy_part1"
+      ],
+      "neighbors": [
+        "snowy_part1"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 27.0,
+      "mapY": 4.25,
+      "platforms": []
+    },
+    {
+      "id": "snowy_part1",
+      "name": "Snowy Part1",
+      "biome": "Ice",
+      "portals": [
+        "snowy_cave1",
+        "snowy_cave2",
+        "snowy_part2",
+        "wasteland_cave_snowy"
+      ],
+      "neighbors": [
+        "snowy_cave1",
+        "snowy_cave2",
+        "snowy_part2",
+        "wasteland_cave_snowy"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 26.0,
+      "mapY": 3.87,
+      "platforms": []
+    },
+    {
+      "id": "snowy_part2",
+      "name": "Snowy Part2",
+      "biome": "Ice",
+      "portals": [
+        "snowy_part1",
+        "snowy_part3"
+      ],
+      "neighbors": [
+        "snowy_part1",
+        "snowy_part3"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 27.0,
+      "mapY": 5.0,
+      "platforms": []
+    },
+    {
+      "id": "snowy_part3",
+      "name": "Snowy Part3",
+      "biome": "Ice",
+      "portals": [
+        "snowy_part2",
+        "snowy_part4"
+      ],
+      "neighbors": [
+        "snowy_part2",
+        "snowy_part4"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "snowbat"
+      ],
+      "mapX": 28.0,
+      "mapY": 4.25,
+      "platforms": []
+    },
+    {
+      "id": "snowy_part4",
+      "name": "Snowy Part4",
+      "biome": "Ice",
+      "portals": [
+        "icecastle_part1",
+        "snowy_part3"
+      ],
+      "neighbors": [
+        "icecastle_part1",
+        "icecastle_partBoss",
+        "snowy_part3"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 29.0,
+      "mapY": 4.62,
+      "platforms": []
+    },
+    {
+      "id": "thecave_crypt1",
+      "name": "Thecave Crypt1",
+      "biome": "Graveyard",
+      "portals": [
+        "thecave_crypt2",
+        "thecave_part1411"
+      ],
+      "neighbors": [
+        "thecave_crypt2",
+        "thecave_part1411"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "skeleton_mage",
+        "skeleton_sword"
+      ],
+      "mapX": 33.0,
+      "mapY": -1.45,
+      "platforms": []
+    },
+    {
+      "id": "thecave_crypt2",
+      "name": "Thecave Crypt2",
+      "biome": "Graveyard",
+      "portals": [
+        "beyond_graveyard",
+        "thecave_crypt1"
+      ],
+      "neighbors": [
+        "beyond_graveyard",
+        "thecave_crypt1"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "skeleton_sword"
+      ],
+      "mapX": 34.0,
+      "mapY": -1.83,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part1",
+      "name": "Thecave Part1",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part2",
+        "wasteland_part4"
+      ],
+      "neighbors": [
+        "thecave_part2",
+        "wasteland_part4"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "beetle_wasteland"
+      ],
+      "mapX": 25.0,
+      "mapY": -1.77,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part11",
+      "name": "Thecave Part11",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part12",
+        "thecave_part2"
+      ],
+      "neighbors": [
+        "thecave_part12",
+        "thecave_part2"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 27.0,
+      "mapY": -2.89,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part12",
+      "name": "Thecave Part12",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part11",
+        "thecave_part121",
+        "thecave_part13",
+        "thecave_part21"
+      ],
+      "neighbors": [
+        "thecave_part11",
+        "thecave_part121",
+        "thecave_part13",
+        "thecave_part21"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 28.0,
+      "mapY": -2.15,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part121",
+      "name": "Thecave Part121",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part12"
+      ],
+      "neighbors": [
+        "thecave_part12"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "stonegolem"
+      ],
+      "mapX": 29.0,
+      "mapY": -2.52,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part13",
+      "name": "Thecave Part13",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part12",
+        "thecave_part131",
+        "thecave_part14"
+      ],
+      "neighbors": [
+        "thecave_part12",
+        "thecave_part131",
+        "thecave_part14"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "Cave Bat"
+      ],
+      "mapX": 29.0,
+      "mapY": -1.77,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part131",
+      "name": "Thecave Part131",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part13",
+        "thecave_part132",
+        "thecave_part141"
+      ],
+      "neighbors": [
+        "thecave_part13",
+        "thecave_part132",
+        "thecave_part141"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 30.0,
+      "mapY": -3.27,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part132",
+      "name": "Thecave Part132",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part131",
+        "thecave_part142"
+      ],
+      "neighbors": [
+        "thecave_part131",
+        "thecave_part142"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 31.0,
+      "mapY": -2.89,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part14",
+      "name": "Thecave Part14",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part13",
+        "thecave_part141",
+        "thecave_part15"
+      ],
+      "neighbors": [
+        "thecave_part13",
+        "thecave_part141",
+        "thecave_part142",
+        "thecave_part15"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "Cave Bat"
+      ],
+      "mapX": 30.0,
+      "mapY": -2.52,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part141",
+      "name": "Thecave Part141",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part131",
+        "thecave_part1411",
+        "thecave_part142"
+      ],
+      "neighbors": [
+        "thecave_part131",
+        "thecave_part14",
+        "thecave_part1411",
+        "thecave_part142"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 31.0,
+      "mapY": -2.15,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part1411",
+      "name": "Thecave Part1411",
+      "biome": "Caves",
+      "portals": [
+        "thecave_crypt1",
+        "thecave_part141"
+      ],
+      "neighbors": [
+        "thecave_crypt1",
+        "thecave_part141"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "beetle_wasteland"
+      ],
+      "mapX": 32.0,
+      "mapY": -1.4,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part142",
+      "name": "Thecave Part142",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part132",
+        "thecave_part14",
+        "thecave_part1421"
+      ],
+      "neighbors": [
+        "thecave_part132",
+        "thecave_part14",
+        "thecave_part141",
+        "thecave_part1421"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 31.0,
+      "mapY": -1.4,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part1421",
+      "name": "Thecave Part1421",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part142",
+        "thecave_part23"
+      ],
+      "neighbors": [
+        "thecave_part142",
+        "thecave_part23"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "fireblob"
+      ],
+      "mapX": 30.0,
+      "mapY": -1.77,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part15",
+      "name": "Thecave Part15",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part14"
+      ],
+      "neighbors": [
+        "thecave_part14"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "masterghost"
+      ],
+      "enemies": [],
+      "mapX": 31.0,
+      "mapY": -0.65,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part2",
+      "name": "Thecave Part2",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part1",
+        "thecave_part11",
+        "thecave_part21"
+      ],
+      "neighbors": [
+        "thecave_part1",
+        "thecave_part11",
+        "thecave_part21"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "Cave Bat",
+        "bat_strike",
+        "firebeetle",
+        "shadowblob_fire_little"
+      ],
+      "mapX": 26.0,
+      "mapY": -1.77,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part21",
+      "name": "Thecave Part21",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part12",
+        "thecave_part2",
+        "thecave_part22"
+      ],
+      "neighbors": [
+        "thecave_part12",
+        "thecave_part2",
+        "thecave_part22"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "firebeetle"
+      ],
+      "mapX": 27.0,
+      "mapY": -2.15,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part22",
+      "name": "Thecave Part22",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part21",
+        "thecave_part23"
+      ],
+      "neighbors": [
+        "thecave_part21",
+        "thecave_part23"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 28.0,
+      "mapY": -1.4,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part23",
+      "name": "Thecave Part23",
+      "biome": "Caves",
+      "portals": [
+        "thecave_part1421",
+        "thecave_part22",
+        "thecave_part24"
+      ],
+      "neighbors": [
+        "thecave_part1421",
+        "thecave_part22",
+        "thecave_part24"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 29.0,
+      "mapY": -1.03,
+      "platforms": []
+    },
+    {
+      "id": "thecave_part24",
+      "name": "Thecave Part24",
+      "biome": "Caves",
+      "portals": [
+        "fire_part1",
+        "thecave_part23"
+      ],
+      "neighbors": [
+        "fire_part1",
+        "fire_partBoss",
+        "thecave_part23"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 30.0,
+      "mapY": -1.03,
+      "platforms": []
+    },
+    {
+      "id": "town_elderhouse",
+      "name": "Town Elderhouse",
+      "biome": "Village",
+      "portals": [
+        "town_part1"
+      ],
+      "neighbors": [
+        "plains_woodkeep3",
+        "town_part1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_oldman"
+      ],
+      "enemies": [],
+      "mapX": 1.0,
+      "mapY": -1.49,
+      "platforms": []
+    },
+    {
+      "id": "town_healerhouse",
+      "name": "Town Healerhouse",
+      "biome": "Village",
+      "portals": [
+        "town_part1"
+      ],
+      "neighbors": [
+        "town_part1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_healer",
+        "npc_oldman"
+      ],
+      "enemies": [],
+      "mapX": 1.0,
+      "mapY": -0.75,
+      "platforms": []
+    },
+    {
+      "id": "town_herohouse",
+      "name": "Town Herohouse",
+      "biome": "Village",
+      "portals": [
+        "town_part1"
+      ],
+      "neighbors": [
+        "town_part1"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_male_stopping_template"
+      ],
+      "enemies": [
+        "statue_knight"
+      ],
+      "mapX": 1.0,
+      "mapY": 0.0,
+      "platforms": []
+    },
+    {
+      "id": "town_part1",
+      "name": "Town Part1",
+      "biome": "Village",
+      "portals": [
+        "plains_part1",
+        "town_elderhouse",
+        "town_healerhouse",
+        "town_herohouse",
+        "town_secrethouse",
+        "town_woods1"
+      ],
+      "neighbors": [
+        "plains_part1",
+        "town_elderhouse",
+        "town_healerhouse",
+        "town_herohouse",
+        "town_secrethouse",
+        "town_shop",
+        "town_woods1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_guard",
+        "npc_male_stopping_template",
+        "npc_male_walking_template",
+        "npc_sitting_template"
+      ],
+      "enemies": [
+        "npc_guard",
+        "statue_knight"
+      ],
+      "mapX": 0.0,
+      "mapY": 0.0,
+      "platforms": []
+    },
+    {
+      "id": "town_secrethouse",
+      "name": "Town Secrethouse",
+      "biome": "Village",
+      "portals": [
+        "town_part1"
+      ],
+      "neighbors": [
+        "town_part1"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 1.0,
+      "mapY": 0.75,
+      "platforms": []
+    },
+    {
+      "id": "town_shop",
+      "name": "Town Shop",
+      "biome": "Village",
+      "portals": [
+        "town_part1"
+      ],
+      "neighbors": [
+        "town_part1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_shopkeeper",
+        "shop_item",
+        "shop_torch"
+      ],
+      "enemies": [],
+      "mapX": 1.0,
+      "mapY": 1.49,
+      "platforms": []
+    },
+    {
+      "id": "town_woods1",
+      "name": "Town Woods1",
+      "biome": "Evernight",
+      "portals": [
+        "town_part1",
+        "town_woods_end"
+      ],
+      "neighbors": [
+        "town_part1",
+        "town_woods_end"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 1.0,
+      "mapY": -3.04,
+      "platforms": []
+    },
+    {
+      "id": "town_woods_end",
+      "name": "Town Woods End",
+      "biome": "Evernight",
+      "portals": [
+        "town_woods1"
+      ],
+      "neighbors": [
+        "town_woods1"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "firstboss"
+      ],
+      "mapX": 2.0,
+      "mapY": -1.92,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_cave",
+      "name": "Wasteland Cave",
+      "biome": "Caves",
+      "portals": [
+        "wasteland_cave_snowy",
+        "wasteland_part3"
+      ],
+      "neighbors": [
+        "wasteland_cave_snowy",
+        "wasteland_part3"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 24.0,
+      "mapY": -1.77,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_cave1",
+      "name": "Wasteland Cave1",
+      "biome": "Caves",
+      "portals": [
+        "wasteland_house1",
+        "wasteland_part1"
+      ],
+      "neighbors": [
+        "wasteland_house1",
+        "wasteland_part1"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "firebat"
+      ],
+      "mapX": 21.0,
+      "mapY": -1.4,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_cave_snowy",
+      "name": "Wasteland Cave Snowy",
+      "biome": "Caves",
+      "portals": [
+        "snowy_part1",
+        "wasteland_cave"
+      ],
+      "neighbors": [
+        "snowy_part1",
+        "wasteland_cave"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 25.0,
+      "mapY": -1.03,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_house1",
+      "name": "Wasteland House1",
+      "biome": "Wastelands",
+      "portals": [
+        "wasteland_cave1",
+        "wasteland_part1"
+      ],
+      "neighbors": [
+        "wasteland_cave1",
+        "wasteland_part1"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 21.0,
+      "mapY": 0.55,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_part1",
+      "name": "Wasteland Part1",
+      "biome": "Wastelands",
+      "portals": [
+        "grass_part3",
+        "wasteland_cave1",
+        "wasteland_part2"
+      ],
+      "neighbors": [
+        "grass_part3",
+        "wasteland_cave1",
+        "wasteland_house1",
+        "wasteland_part2"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "beetle_wasteland",
+        "shadowblob_fire_little"
+      ],
+      "mapX": 20.0,
+      "mapY": -0.95,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_part2",
+      "name": "Wasteland Part2",
+      "biome": "Wastelands",
+      "portals": [
+        "wasteland_part1",
+        "wasteland_town"
+      ],
+      "neighbors": [
+        "wasteland_part1",
+        "wasteland_town"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "beetle_wasteland"
+      ],
+      "mapX": 21.0,
+      "mapY": 1.29,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_part3",
+      "name": "Wasteland Part3",
+      "biome": "Wastelands",
+      "portals": [
+        "wasteland_cave",
+        "wasteland_part4",
+        "wasteland_town"
+      ],
+      "neighbors": [
+        "wasteland_cave",
+        "wasteland_part4",
+        "wasteland_town"
+      ],
+      "chestCount": 2,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "Cave Bat"
+      ],
+      "mapX": 23.0,
+      "mapY": -1.32,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_part4",
+      "name": "Wasteland Part4",
+      "biome": "Wastelands",
+      "portals": [
+        "thecave_part1",
+        "wasteland_part3"
+      ],
+      "neighbors": [
+        "thecave_part1",
+        "wasteland_part3"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 24.0,
+      "mapY": 0.17,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_town",
+      "name": "Wasteland Town",
+      "biome": "Village",
+      "portals": [
+        "wasteland_part2",
+        "wasteland_part3",
+        "wasteland_town_healerhouse",
+        "wasteland_town_secrethouse",
+        "wasteland_town_shop"
+      ],
+      "neighbors": [
+        "wasteland_part2",
+        "wasteland_part3",
+        "wasteland_town_healerhouse",
+        "wasteland_town_secrethouse",
+        "wasteland_town_shop"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_male_stopping_template",
+        "npc_male_walking_template",
+        "npc_sitting_template"
+      ],
+      "enemies": [],
+      "mapX": 22.0,
+      "mapY": 0.0,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_town_healerhouse",
+      "name": "Wasteland Town Healerhouse",
+      "biome": "Village",
+      "portals": [
+        "wasteland_town"
+      ],
+      "neighbors": [
+        "wasteland_town"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_healer"
+      ],
+      "enemies": [],
+      "mapX": 23.0,
+      "mapY": -0.37,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_town_secrethouse",
+      "name": "Wasteland Town Secrethouse",
+      "biome": "Village",
+      "portals": [
+        "wasteland_town"
+      ],
+      "neighbors": [
+        "wasteland_town"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 23.0,
+      "mapY": 0.37,
+      "platforms": []
+    },
+    {
+      "id": "wasteland_town_shop",
+      "name": "Wasteland Town Shop",
+      "biome": "Village",
+      "portals": [
+        "wasteland_town"
+      ],
+      "neighbors": [
+        "wasteland_town"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [
+        "npc_shopkeeper",
+        "shop_item",
+        "shop_torch"
+      ],
+      "enemies": [],
+      "mapX": 23.0,
+      "mapY": 1.12,
+      "platforms": []
+    },
+    {
+      "id": "worldsend_part1",
+      "name": "Worldsend Part1",
+      "biome": "Corrupted",
+      "portals": [
+        "lowergrove_part1",
+        "worldsend_part2"
+      ],
+      "neighbors": [
+        "lowergrove_part1",
+        "worldsend_part2"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [],
+      "mapX": 14.0,
+      "mapY": -4.25,
+      "platforms": []
+    },
+    {
+      "id": "worldsend_part2",
+      "name": "Worldsend Part2",
+      "biome": "Corrupted",
+      "portals": [
+        "worldsend_part1",
+        "worldsend_part3"
+      ],
+      "neighbors": [
+        "worldsend_part1",
+        "worldsend_part3"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "corrupted_bat"
+      ],
+      "mapX": 15.0,
+      "mapY": -3.87,
+      "platforms": []
+    },
+    {
+      "id": "worldsend_part3",
+      "name": "Worldsend Part3",
+      "biome": "Corrupted",
+      "portals": [
+        "worldsend_part2",
+        "worldsend_part4"
+      ],
+      "neighbors": [
+        "worldsend_part2",
+        "worldsend_part4"
+      ],
+      "chestCount": 1,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "corrupted_bat"
+      ],
+      "mapX": 16.0,
+      "mapY": -4.25,
+      "platforms": []
+    },
+    {
+      "id": "worldsend_part4",
+      "name": "Worldsend Part4",
+      "biome": "Corrupted",
+      "portals": [
+        "worldsend_part3",
+        "worldsend_part5"
+      ],
+      "neighbors": [
+        "worldsend_part3",
+        "worldsend_part5"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "corrupted_bat"
+      ],
+      "mapX": 17.0,
+      "mapY": -3.87,
+      "platforms": []
+    },
+    {
+      "id": "worldsend_part5",
+      "name": "Worldsend Part5",
+      "biome": "Corrupted",
+      "portals": [
+        "worldsend_part4",
+        "worldsend_part6"
+      ],
+      "neighbors": [
+        "worldsend_part4",
+        "worldsend_part6"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "corrupted_bat"
+      ],
+      "mapX": 18.0,
+      "mapY": -3.87,
+      "platforms": []
+    },
+    {
+      "id": "worldsend_part6",
+      "name": "Worldsend Part6",
+      "biome": "Corrupted",
+      "portals": [
+        "worldsend_part5",
+        "worldsend_part7"
+      ],
+      "neighbors": [
+        "worldsend_part5",
+        "worldsend_part7"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "stomping_ground_damage"
+      ],
+      "mapX": 19.0,
+      "mapY": -5.74,
+      "platforms": []
+    },
+    {
+      "id": "worldsend_part7",
+      "name": "Worldsend Part7",
+      "biome": "Corrupted",
+      "portals": [
+        "worldsend_part6",
+        "worldsend_part8",
+        "worldsend_part9"
+      ],
+      "neighbors": [
+        "worldsend_part6",
+        "worldsend_part8",
+        "worldsend_part9"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "corrupted_skeleton"
+      ],
+      "mapX": 20.0,
+      "mapY": -5.0,
+      "platforms": []
+    },
+    {
+      "id": "worldsend_part8",
+      "name": "Worldsend Part8",
+      "biome": "Corrupted",
+      "portals": [
+        "worldsend_part7"
+      ],
+      "neighbors": [
+        "worldsend_part7"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "corrupted_bat",
+        "corrupted_skeleton"
+      ],
+      "mapX": 21.0,
+      "mapY": -5.0,
+      "platforms": []
+    },
+    {
+      "id": "worldsend_part9",
+      "name": "Worldsend Part9",
+      "biome": "Corrupted",
+      "portals": [
+        "worldsend_part7"
+      ],
+      "neighbors": [
+        "worldsend_part7"
+      ],
+      "chestCount": 0,
+      "hasCheckpointPortal": false,
+      "npcs": [],
+      "enemies": [
+        "boss_dead"
+      ],
+      "mapX": 21.0,
+      "mapY": -4.25,
+      "platforms": []
+    }
+  ]
+}

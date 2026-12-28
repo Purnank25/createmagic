@@ -48,6 +48,9 @@ namespace Swordigo.UI
 
         // Dimension Rift red vignette
         private Image riftVignette;
+        private Text activeQuestText;
+        private GrimoireCanvasUI grimoireUI;
+        private StoryDialogueUI storyUI;
 
         private void Awake()
         {
@@ -105,6 +108,7 @@ namespace Swordigo.UI
             {
                 if (kb.mKey.wasPressedThisFrame) ToggleMapModal();
                 if (kb.iKey.wasPressedThisFrame) ToggleGearModal();
+                if (kb.gKey.wasPressedThisFrame) GrimoireSystem.Instance?.OpenCanvas(GrimoireSystem.Instance.SelectedSigil, false);
                 if (kb.escapeKey.wasPressedThisFrame) CloseAllModals();
             }
         }
@@ -142,6 +146,29 @@ namespace Swordigo.UI
             BuildTouchControls();
             BuildToast();
             BuildModals();
+
+            // Witch Hat Atelier Grimoire Canvas + Story Dialogue & Epilogue Scroll
+            grimoireUI = gameObject.AddComponent<GrimoireCanvasUI>();
+            grimoireUI.Build(canvas.transform, uiFont);
+
+            storyUI = gameObject.AddComponent<StoryDialogueUI>();
+            storyUI.Build(canvas.transform, uiFont);
+
+            // Live active quest label under top-left shard counter
+            activeQuestText = MakeText("ActiveQuest", canvas.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(185, -148), new Vector2(340, 26), "", 14, new Color(1f, 0.90f, 0.45f), TextAnchor.MiddleLeft, FontStyle.Bold);
+            if (GrimoireSystem.Instance != null)
+            {
+                GrimoireSystem.Instance.OnQuestChanged += RefreshQuestLabel;
+                GrimoireSystem.Instance.OnGrimoireChanged += RefreshHUD;
+            }
+            RefreshQuestLabel();
+        }
+
+        private void RefreshQuestLabel()
+        {
+            if (activeQuestText == null || GrimoireSystem.Instance == null) return;
+            var q = GrimoireSystem.GetQuest(GrimoireSystem.Instance.ActiveQuest);
+            activeQuestText.text = $"[{q.Code}] {q.Title}";
         }
 
         private void BuildTopLeft()
@@ -212,30 +239,58 @@ namespace Swordigo.UI
             energyFill.type = Image.Type.Filled;
             energyFill.fillMethod = Image.FillMethod.Horizontal;
 
-            // Golden Ornate Spell Slot (click to cycle spells!)
-            var spellBtn = MakeButton("SpellSlot", canvas.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-62, -82), new Vector2(90, 74), new Color(0.58f, 0.36f, 0.10f, 0.95f), "", 14, Color.white);
+            // Golden Ornate Grimoire / Spell Slot (click to open Drawing Canvas!)
+            var spellBtn = MakeButton("SpellSlot", canvas.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-62, -82), new Vector2(96, 74), new Color(0.58f, 0.36f, 0.10f, 0.95f), "", 14, Color.white);
             spellSlotBg = spellBtn.GetComponent<Image>();
-            spellBtn.onClick.AddListener(() => GameState.Instance?.CycleSpell());
+            spellBtn.onClick.AddListener(() =>
+            {
+                if (GrimoireSystem.Instance != null && GrimoireSystem.Instance.HasGrimoire)
+                    GrimoireSystem.Instance.OpenCanvas(GrimoireSystem.Instance.SelectedSigil, false);
+                else
+                    GameState.Instance?.CycleSpell();
+            });
 
-            spellLabel = MakeText("SpellName", spellBtn.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, "Magic\nBolt", 16, new Color(1f, 0.92f, 0.55f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            spellLabel = MakeText("SpellName", spellBtn.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, "Grimoire\n[G]", 15, new Color(1f, 0.92f, 0.55f), TextAnchor.MiddleCenter, FontStyle.Bold);
         }
 
         private void BuildTouchControls()
         {
-            // Bottom-left translucent Left / Right buttons matching screenshots!
-            var leftBtn = MakeImage("BtnLeft", canvas.transform, Vector2.zero, Vector2.zero, new Vector2(88, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.22f));
-            MakeText("Arrow", leftBtn.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, "◀", 42, new Color(1f, 1f, 1f, 0.72f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            // Bottom-left translucent Left / Right buttons using REAL Swordigo UI Atlas sprites!
+            var btnBgSprite = Resources.Load<Sprite>("SwordigoUI/ui_controls_button");
+            var leftSprite = Resources.Load<Sprite>("SwordigoUI/ui_controls_left");
+            var rightSprite = Resources.Load<Sprite>("SwordigoUI/ui_controls_right");
+            var swingSprite = Resources.Load<Sprite>("SwordigoUI/ui_controls_swing");
+            var jumpSprite = Resources.Load<Sprite>("SwordigoUI/ui_controls_jump");
+
+            var leftBtn = MakeImage("BtnLeft", canvas.transform, Vector2.zero, Vector2.zero, new Vector2(88, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.72f));
+            if (btnBgSprite != null) leftBtn.sprite = btnBgSprite;
+            if (leftSprite != null)
+            {
+                var ico = MakeImage("Icon", leftBtn.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(78, 42), Color.white);
+                ico.sprite = leftSprite; ico.raycastTarget = false;
+            }
+            else MakeText("Arrow", leftBtn.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, "◀", 42, new Color(1f, 1f, 1f, 0.72f), TextAnchor.MiddleCenter, FontStyle.Bold);
             AddHoldTrigger(leftBtn.gameObject, () => { if (PlayerController.Instance != null) PlayerController.Instance.VirtualMoveX = -1f; }, () => { if (PlayerController.Instance != null) PlayerController.Instance.VirtualMoveX = 0f; });
 
-            var rightBtn = MakeImage("BtnRight", canvas.transform, Vector2.zero, Vector2.zero, new Vector2(236, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.22f));
-            MakeText("Arrow", rightBtn.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, "▶", 42, new Color(1f, 1f, 1f, 0.72f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            var rightBtn = MakeImage("BtnRight", canvas.transform, Vector2.zero, Vector2.zero, new Vector2(236, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.72f));
+            if (btnBgSprite != null) rightBtn.sprite = btnBgSprite;
+            if (rightSprite != null)
+            {
+                var ico = MakeImage("Icon", rightBtn.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(78, 42), Color.white);
+                ico.sprite = rightSprite; ico.raycastTarget = false;
+            }
+            else MakeText("Arrow", rightBtn.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, "▶", 42, new Color(1f, 1f, 1f, 0.72f), TextAnchor.MiddleCenter, FontStyle.Bold);
             AddHoldTrigger(rightBtn.gameObject, () => { if (PlayerController.Instance != null) PlayerController.Instance.VirtualMoveX = 1f; }, () => { if (PlayerController.Instance != null) PlayerController.Instance.VirtualMoveX = 0f; });
 
             // Bottom-right Sword, Jump, and Spell buttons
-            var atkBtn = MakeButton("BtnAttack", canvas.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-245, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.24f), "SLASH", 20, new Color(1f, 1f, 1f, 0.9f));
+            var atkBtn = MakeButton("BtnAttack", canvas.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-245, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.72f), swingSprite != null ? "" : "SLASH", 20, new Color(1f, 1f, 1f, 0.9f));
+            if (btnBgSprite != null) atkBtn.GetComponent<Image>().sprite = btnBgSprite;
+            if (swingSprite != null) { var ico = MakeImage("Icon", atkBtn.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(84, 50), Color.white); ico.sprite = swingSprite; ico.raycastTarget = false; }
             atkBtn.onClick.AddListener(() => PlayerController.Instance?.TriggerAttack());
 
-            var jmpBtn = MakeButton("BtnJump", canvas.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-95, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.24f), "JUMP", 20, new Color(1f, 1f, 1f, 0.9f));
+            var jmpBtn = MakeButton("BtnJump", canvas.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-95, 68), new Vector2(124, 82), new Color(1f, 1f, 1f, 0.72f), jumpSprite != null ? "" : "JUMP", 20, new Color(1f, 1f, 1f, 0.9f));
+            if (btnBgSprite != null) jmpBtn.GetComponent<Image>().sprite = btnBgSprite;
+            if (jumpSprite != null) { var ico = MakeImage("Icon", jmpBtn.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(68, 66), Color.white); ico.sprite = jumpSprite; ico.raycastTarget = false; }
             jmpBtn.onClick.AddListener(() => PlayerController.Instance?.TriggerJump());
 
             var splBtn = MakeButton("BtnSpell", canvas.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-95, 166), new Vector2(124, 72), new Color(0.28f, 0.58f, 1f, 0.35f), "SPELL", 18, new Color(0.9f, 0.98f, 1f));
@@ -333,19 +388,31 @@ namespace Swordigo.UI
 
             // Rebuild Hearts row if MaxHP changed
             int maxHearts = Mathf.CeilToInt(gs.MaxHP / 2f);
+            var realHeartFull = Resources.Load<Sprite>("SwordigoUI/ui_heartfull");
+            var realHeartHalf = Resources.Load<Sprite>("SwordigoUI/ui_hearthalf");
+            var realHeartEmpty = Resources.Load<Sprite>("SwordigoUI/ui_heartempty");
+
             while (heartImages.Count < maxHearts)
             {
                 var h = MakeImage("Heart" + heartImages.Count, heartsContainer, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(40, 40), Color.white);
-                h.sprite = ProceduralTextures.GetHeartSprite();
+                h.sprite = realHeartFull ?? ProceduralTextures.GetHeartSprite();
                 heartImages.Add(h);
             }
             for (int i = 0; i < heartImages.Count; i++)
             {
                 heartImages[i].gameObject.SetActive(i < maxHearts);
                 int hpForHeart = gs.CurrentHP - i * 2;
-                if (hpForHeart >= 2) heartImages[i].color = Color.white;
-                else if (hpForHeart == 1) heartImages[i].color = new Color(1f, 0.55f, 0.55f, 0.72f);
-                else heartImages[i].color = new Color(0.35f, 0.35f, 0.45f, 0.48f);
+                if (realHeartFull != null && realHeartHalf != null && realHeartEmpty != null)
+                {
+                    heartImages[i].color = Color.white;
+                    heartImages[i].sprite = hpForHeart >= 2 ? realHeartFull : (hpForHeart == 1 ? realHeartHalf : realHeartEmpty);
+                }
+                else
+                {
+                    if (hpForHeart >= 2) heartImages[i].color = Color.white;
+                    else if (hpForHeart == 1) heartImages[i].color = new Color(1f, 0.55f, 0.55f, 0.72f);
+                    else heartImages[i].color = new Color(0.35f, 0.35f, 0.45f, 0.48f);
+                }
             }
 
             if (shardCountText != null) shardCountText.text = $"x {gs.SoulShards}";
@@ -403,6 +470,83 @@ namespace Swordigo.UI
         {
             foreach (Transform c in mapNodesRoot) Destroy(c.gameObject);
             var gs = GameState.Instance;
+
+            // Render ALL 112 EXACT Swordigo scenes & 237 real portal links extracted from the APK!
+            if (ExactApkWorldDatabase.IsAvailable)
+            {
+                var rooms = ExactApkWorldDatabase.Rooms;
+                mapStatsText.text = $"EXACT APK MAP  •  {ExactApkWorldDatabase.TotalScenes} Scenes  •  {ExactApkWorldDatabase.TotalLinks} Real Portal Links  •  Discovered: {gs.DiscoveredNodeIds.Count}/{rooms.Count}";
+                if (string.IsNullOrEmpty(selectedMapNodeId) || ExactApkWorldDatabase.GetRoom(selectedMapNodeId) == null)
+                    selectedMapNodeId = gs.CurrentNodeId;
+
+                float aMinX = 999f, aMaxX = -999f, aMinY = 999f, aMaxY = -999f;
+                foreach (var r in rooms)
+                {
+                    if (r.mapX < aMinX) aMinX = r.mapX;
+                    if (r.mapX > aMaxX) aMaxX = r.mapX;
+                    if (r.mapY < aMinY) aMinY = r.mapY;
+                    if (r.mapY > aMaxY) aMaxY = r.mapY;
+                }
+                if (aMaxX <= aMinX) aMaxX = aMinX + 1f;
+                if (aMaxY <= aMinY) aMaxY = aMinY + 1f;
+
+                Vector2 ToNormApk(ApkRoomData r) => new Vector2(
+                    Mathf.Lerp(0.03f, 0.97f, (r.mapX - aMinX) / (aMaxX - aMinX)),
+                    Mathf.Lerp(0.08f, 0.92f, (r.mapY - aMinY) / (aMaxY - aMinY))
+                );
+
+                // Draw all 237 real portal links!
+                float aRootW = 1124f;
+                float aRootH = 350f;
+                var drawn = new HashSet<string>();
+                foreach (var a in rooms)
+                {
+                    if (a.neighbors == null) continue;
+                    foreach (var nid in a.neighbors)
+                    {
+                        string key = string.CompareOrdinal(a.id, nid) < 0 ? $"{a.id}|{nid}" : $"{nid}|{a.id}";
+                        if (!drawn.Add(key)) continue;
+                        var b = ExactApkWorldDatabase.GetRoom(nid);
+                        if (b == null) continue;
+
+                        Vector2 pA = Vector2.Scale(ToNormApk(a), new Vector2(aRootW, aRootH));
+                        Vector2 pB = Vector2.Scale(ToNormApk(b), new Vector2(aRootW, aRootH));
+                        Vector2 mid = (ToNormApk(a) + ToNormApk(b)) * 0.5f;
+                        float dist = Vector2.Distance(pA, pB);
+                        float angle = Mathf.Atan2(pB.y - pA.y, pB.x - pA.x) * Mathf.Rad2Deg;
+
+                        var line = MakeImage("ApkLink", mapNodesRoot, mid, mid, Vector2.zero, new Vector2(dist, 2f), new Color(0.9f, 0.85f, 0.7f, 0.30f));
+                        line.raycastTarget = false;
+                        line.rectTransform.localRotation = Quaternion.Euler(0f, 0f, angle);
+                    }
+                }
+
+                // Draw all 112 real APK scene nodes!
+                var aHexSp = ProceduralTextures.GetHexSprite();
+                foreach (var r in rooms)
+                {
+                    Vector2 norm = ToNormApk(r);
+                    bool current = gs.CurrentNodeId == r.id;
+                    bool isBoss = r.id.ToLower().Contains("boss") || r.id == "worldsend_part9";
+                    Color col = current ? new Color(1f, 0.86f, 0.22f) :
+                                isBoss ? new Color(0.92f, 0.22f, 0.24f) :
+                                GetApkBiomeColor(ExactApkWorldDatabase.ParseBiome(r.biome));
+
+                    var img = MakeImage("Apk_" + r.id, mapNodesRoot, norm, norm, Vector2.zero, new Vector2(current ? 26f : 18f, current ? 26f : 18f), col);
+                    img.sprite = aHexSp;
+                    var btn = img.gameObject.AddComponent<Button>();
+                    string rid = r.id;
+                    btn.onClick.AddListener(() =>
+                    {
+                        selectedMapNodeId = rid;
+                        UpdateSelectedMapInfo(rid);
+                    });
+                }
+
+                UpdateSelectedMapInfo(selectedMapNodeId);
+                return;
+            }
+
             var all = WorldGraphDatabase.AllNodes;
             mapStatsText.text = $"Lv {gs.Level}  •  Discovered: {gs.DiscoveredNodeIds.Count}/{all.Count}  •  Mageblade Shards: {gs.MagebladeShards}/4  •  Completion: {gs.GetCompletionPercent():0}%";
 
@@ -487,8 +631,17 @@ namespace Swordigo.UI
 
         private void UpdateSelectedMapInfo(string nodeId)
         {
+            if (mapSelectedText == null) return;
+            var apk = ExactApkWorldDatabase.GetRoom(nodeId);
+            if (apk != null)
+            {
+                string ports = apk.neighbors != null && apk.neighbors.Length > 0 ? string.Join(", ", apk.neighbors) : "None";
+                mapSelectedText.text = $"{apk.name}  [{apk.id}]  •  Biome: {apk.biome}  •  Chests: {apk.chestCount}\nReal APK Portals ({apk.neighbors?.Length ?? 0}): {ports}";
+                return;
+            }
+
             var n = WorldGraphDatabase.GetNode(nodeId);
-            if (n == null || mapSelectedText == null) return;
+            if (n == null) return;
             string req = string.IsNullOrEmpty(n.RequiredAbility) ? "None" : n.RequiredAbility;
             string subs = n.SubRoomCount > 1 ? $"  •  {n.SubRoomCount} compressed sub-rooms" : "";
             string portal = n.HasPortal ? "  •  [Portal]" : "";
@@ -496,6 +649,26 @@ namespace Swordigo.UI
             int col = GameState.Instance != null ? GameState.Instance.GetCollectedChestsForNode(n.Id) : 0;
             mapSelectedText.text = $"{n.Name}  ({n.Coord.x}, {n.Coord.y})  —  {n.Region}{hub}{portal}{subs}\n" +
                                    $"Chests: {col}/{n.TotalChests}   •   Gate: {req}   •   {n.Landmark}";
+        }
+
+        private Color GetApkBiomeColor(BiomeType biome)
+        {
+            switch (biome)
+            {
+                case BiomeType.Village: return new Color(0.28f, 0.85f, 0.35f);
+                case BiomeType.Grasslands: return new Color(0.32f, 0.72f, 0.24f);
+                case BiomeType.Keep: return new Color(0.62f, 0.50f, 0.38f);
+                case BiomeType.Evernight: return new Color(0.26f, 0.56f, 0.42f);
+                case BiomeType.Graveyard: return new Color(0.55f, 0.45f, 0.65f);
+                case BiomeType.City: return new Color(0.82f, 0.72f, 0.42f);
+                case BiomeType.Dungeon: return new Color(0.52f, 0.34f, 0.28f);
+                case BiomeType.Wastelands: return new Color(0.76f, 0.52f, 0.28f);
+                case BiomeType.Caves: return new Color(0.46f, 0.46f, 0.54f);
+                case BiomeType.Ice: return new Color(0.38f, 0.78f, 0.96f);
+                case BiomeType.Volcanic: return new Color(0.95f, 0.38f, 0.16f);
+                case BiomeType.Corrupted: return new Color(0.82f, 0.18f, 0.46f);
+                default: return Color.gray;
+            }
         }
 
         private Color GetRegionColor(WorldRegion region)

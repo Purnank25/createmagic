@@ -44,9 +44,21 @@ namespace Swordigo.Core
             return mat;
         }
 
+        public static Texture2D LoadApkTexture(string baseName)
+        {
+            var tex = Resources.Load<Texture2D>("SwordigoTextures/" + baseName);
+            if (tex != null)
+            {
+                tex.wrapMode = TextureWrapMode.Repeat;
+            }
+            return tex;
+        }
+
         public static Texture2D GetEarthRockTexture()
         {
             if (earthRockTex != null) return earthRockTex;
+            var apk = LoadApkTexture("fground1_2x");
+            if (apk != null) { earthRockTex = apk; return earthRockTex; }
             int size = 128;
             earthRockTex = new Texture2D(size, size, TextureFormat.RGBA32, true);
             earthRockTex.wrapMode = TextureWrapMode.Repeat;
@@ -90,6 +102,8 @@ namespace Swordigo.Core
         public static Texture2D GetGrassTopTexture()
         {
             if (grassTopTex != null) return grassTopTex;
+            var apk = LoadApkTexture("grass_grass_2x");
+            if (apk != null) { grassTopTex = apk; return grassTopTex; }
             int size = 128;
             grassTopTex = new Texture2D(size, size, TextureFormat.RGBA32, true);
             grassTopTex.wrapMode = TextureWrapMode.Repeat;
@@ -111,6 +125,8 @@ namespace Swordigo.Core
         public static Texture2D GetDungeonBrickTexture()
         {
             if (dungeonBrickTex != null) return dungeonBrickTex;
+            var apk = LoadApkTexture("cavewalls_2x");
+            if (apk != null) { dungeonBrickTex = apk; return dungeonBrickTex; }
             int size = 128;
             dungeonBrickTex = new Texture2D(size, size, TextureFormat.RGBA32, true);
             dungeonBrickTex.wrapMode = TextureWrapMode.Repeat;
@@ -147,6 +163,8 @@ namespace Swordigo.Core
         public static Texture2D GetStoneFloorTexture()
         {
             if (stoneFloorTex != null) return stoneFloorTex;
+            var apk = LoadApkTexture("stone_2x");
+            if (apk != null) { stoneFloorTex = apk; return stoneFloorTex; }
             int size = 128;
             stoneFloorTex = new Texture2D(size, size, TextureFormat.RGBA32, true);
             stoneFloorTex.wrapMode = TextureWrapMode.Repeat;
@@ -167,6 +185,8 @@ namespace Swordigo.Core
         public static Texture2D GetWoodTexture()
         {
             if (woodTex != null) return woodTex;
+            var apk = LoadApkTexture("fwood2_2x");
+            if (apk != null) { woodTex = apk; return woodTex; }
             int size = 64;
             woodTex = new Texture2D(size, size, TextureFormat.RGBA32, true);
             woodTex.wrapMode = TextureWrapMode.Repeat;

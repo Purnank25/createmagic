@@ -166,7 +166,21 @@ namespace Swordigo.Enemies
 
         protected override void UpdateAI()
         {
-            transform.position += new Vector3(patrolDir * 2.5f * Time.deltaTime, 0f, 0f);
+            // Keep Grasswalker strictly grounded & turn back at ledges so it never floats in mid-air!
+            Vector3 probe = new Vector3(transform.position.x + patrolDir * 0.65f, transform.position.y + 1.8f, 0f);
+            if (Physics.Raycast(probe, Vector3.down, out var aheadHit, 4.5f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                transform.position = new Vector3(transform.position.x + patrolDir * 2.5f * Time.deltaTime, aheadHit.point.y, 0f);
+            }
+            else
+            {
+                patrolDir *= -1f;
+            }
+            if (Physics.Raycast(new Vector3(transform.position.x, transform.position.y + 1.8f, 0f), Vector3.down, out var curHit, 6.0f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                transform.position = new Vector3(transform.position.x, curHit.point.y, 0f);
+            }
+
             if (transform.position.x > homePos.x + 3.2f) patrolDir = -1f;
             if (transform.position.x < homePos.x - 3.2f) patrolDir = 1f;
             transform.rotation = Quaternion.Euler(0f, patrolDir >= 0f ? 0f : 180f, 0f);
@@ -189,6 +203,18 @@ namespace Swordigo.Enemies
 
         private void BuildMesh()
         {
+            var realMage = Swordigo.World.ExactApkSceneLoader.InstantiatePodModel("varimage_green", transform);
+            if (realMage != null)
+            {
+                realMage.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
+                var rCol = gameObject.AddComponent<BoxCollider>();
+                rCol.center = new Vector3(0f, 0.9f, 0f);
+                rCol.size = new Vector3(1.05f, 1.85f, 0.95f);
+                rCol.isTrigger = true;
+                renderers = GetComponentsInChildren<Renderer>();
+                return;
+            }
+
             // Hooded green-and-gold robe mage matching Swordigo screenshot 2!
             var robeMat = ProceduralTextures.MakeLitMaterial(new Color(0.08f, 0.56f, 0.12f), null, 0.15f);
             var goldMat = ProceduralTextures.MakeLitMaterial(new Color(0.95f, 0.78f, 0.15f), null, 0.3f);
@@ -280,7 +306,8 @@ namespace Swordigo.Enemies
 
         private void BuildMesh()
         {
-            var boneMat = ProceduralTextures.MakeLitMaterial(new Color(0.92f, 0.90f, 0.82f), null, 0.1f);
+            var boneMat = ProceduralTextures.MakeLitMaterial(Color.white, ProceduralTextures.LoadApkTexture("skeleton_2x") ?? null, 0.15f);
+            if (boneMat.mainTexture == null) boneMat.color = new Color(0.92f, 0.90f, 0.82f);
             var eyeMat = ProceduralTextures.MakeLitMaterial(new Color(0.95f, 0.15f, 0.15f), null, 0.4f);
 
             var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -320,7 +347,11 @@ namespace Swordigo.Enemies
             transform.rotation = Quaternion.Euler(0f, dir >= 0f ? 0f : 180f, 0f);
             if (Mathf.Abs(dx) > 1.0f)
             {
-                transform.position += new Vector3(dir * 3.1f * Time.deltaTime, 0f, 0f);
+                Vector3 probe = new Vector3(transform.position.x + dir * 0.6f, transform.position.y + 1.8f, 0f);
+                if (Physics.Raycast(probe, Vector3.down, out var hit, 4.5f, ~0, QueryTriggerInteraction.Ignore))
+                {
+                    transform.position = new Vector3(transform.position.x + dir * 3.1f * Time.deltaTime, hit.point.y, 0f);
+                }
             }
         }
     }
@@ -350,7 +381,20 @@ namespace Swordigo.Enemies
 
         private void BuildMesh()
         {
-            var golemMat = ProceduralTextures.MakeLitMaterial(new Color(0.45f, 0.42f, 0.40f), ProceduralTextures.GetStoneFloorTexture(), 0.2f);
+            var realBoss = Swordigo.World.ExactApkSceneLoader.InstantiatePodModel("boss1_woodform", transform);
+            if (realBoss != null)
+            {
+                realBoss.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
+                var bCol = gameObject.AddComponent<BoxCollider>();
+                bCol.center = new Vector3(0f, 1.3f, 0f);
+                bCol.size = new Vector3(1.75f, 2.6f, 1.25f);
+                bCol.isTrigger = true;
+                renderers = GetComponentsInChildren<Renderer>();
+                shellRenderer = renderers.Length > 0 ? renderers[0] : null;
+                return;
+            }
+
+            var golemMat = ProceduralTextures.MakeLitMaterial(Color.white, ProceduralTextures.LoadApkTexture("boss1_woodform_2x") ?? ProceduralTextures.GetStoneFloorTexture(), 0.2f);
             var eyeMat = ProceduralTextures.MakeEmissiveMaterial(new Color(1f, 0.12f, 0.12f), new Color(1f, 0.1f, 0.1f), 3.0f);
 
             var shell = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -435,6 +479,18 @@ namespace Swordigo.Enemies
 
         private void BuildMesh()
         {
+            var realOverseer = Swordigo.World.ExactApkSceneLoader.InstantiatePodModel("varimage_red", transform);
+            if (realOverseer != null)
+            {
+                realOverseer.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
+                var oCol = gameObject.AddComponent<BoxCollider>();
+                oCol.center = new Vector3(0f, 1.25f, 0f);
+                oCol.size = new Vector3(1.5f, 2.4f, 1.1f);
+                oCol.isTrigger = true;
+                renderers = GetComponentsInChildren<Renderer>();
+                return;
+            }
+
             var robeMat = ProceduralTextures.MakeEmissiveMaterial(new Color(0.32f, 0.12f, 0.56f), new Color(0.55f, 0.2f, 0.9f), 0.7f);
             var goldMat = ProceduralTextures.MakeLitMaterial(new Color(0.95f, 0.80f, 0.20f), null, 0.4f);
 

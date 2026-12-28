@@ -17,6 +17,8 @@ namespace Swordigo.EditorTools
             EditorApplication.delayCall += () =>
             {
                 if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+                if (Object.FindAnyObjectByType<Swordigo.World.BakedRoomMeta>() != null) return;
+                if (System.IO.File.Exists("Assets/Scenes/World/001_town_herohouse.unity")) return;
                 if (GameObject.Find(PreviewName) == null)
                 {
                     BuildVisibleScene(false);

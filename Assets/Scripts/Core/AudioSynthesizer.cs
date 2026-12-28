@@ -55,10 +55,27 @@ namespace Swordigo.Core
             EnsureExists();
             if (!instance.cache.TryGetValue(type, out var clip))
             {
-                clip = BuildClip(type);
+                clip = LoadRealApkClip(type) ?? BuildClip(type);
                 instance.cache[type] = clip;
             }
             if (clip != null) instance.source.PlayOneShot(clip, volumeScale);
+        }
+
+        private static AudioClip LoadRealApkClip(SfxType type)
+        {
+            string clipName = type switch
+            {
+                SfxType.ShardPickup => "coin_get",
+                SfxType.Heal => "heart_get",
+                SfxType.LevelUp => "level_get",
+                SfxType.PlayerHurt => "hiro_hurt",
+                SfxType.EnemyDie => "insect_die",
+                SfxType.ChestOpen => "item_get",
+                SfxType.PotBreak => "rustle",
+                _ => null
+            };
+            if (string.IsNullOrEmpty(clipName)) return null;
+            return Resources.Load<AudioClip>("SwordigoAudio/" + clipName);
         }
 
         private static AudioClip BuildClip(SfxType type)
